@@ -107,14 +107,15 @@ const AboutPage = () => {
 
   return (
     <div
-      className="h-auto py-20 lg:py-24 text-[#F4F4F6] overflow-hidden px-5 sm:px-8 lg:px-16 xl:px-24 scroll-mt-20"
+      className="h-auto py-16 sm:py-20 lg:py-24 text-[#F4F4F6] overflow-x-clip px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 scroll-mt-20"
       id="About"
       itemScope
       itemType="https://schema.org/Person"
     >
-      <Header />
+      <div className="max-w-7xl mx-auto">
+        <Header />
 
-      <div className="w-full mx-auto pt-4 sm:pt-8 relative">
+        <div className="w-full mx-auto pt-4 sm:pt-8 relative">
         <div className="flex flex-col-reverse lg:grid lg:grid-cols-[1.08fr_0.92fr] gap-10 lg:gap-16 items-center">
           <div className="space-y-5 text-center lg:text-left">
             <div className="space-y-2" data-aos="fade-up" data-aos-duration="500">
@@ -177,13 +178,14 @@ const AboutPage = () => {
           <OrbitalPortrait />
         </div>
 
-        <a href="#Portofolio" className="block mt-16">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {statsData.map((stat) => (
-              <StatCard key={stat.label} {...stat} />
-            ))}
-          </div>
-        </a>
+          <a href="#Portofolio" className="block mt-16">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              {statsData.map((stat) => (
+                <StatCard key={stat.label} {...stat} />
+              ))}
+            </div>
+          </a>
+        </div>
       </div>
     </div>
   );

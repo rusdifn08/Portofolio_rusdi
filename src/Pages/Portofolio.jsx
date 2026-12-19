@@ -174,10 +174,11 @@ export default function Portofolio() {
 
   return (
     <div
-      className="px-5 sm:px-8 lg:px-16 xl:px-24 w-full py-16 lg:py-24 bg-transparent overflow-hidden scroll-mt-20"
+      className="px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 w-full py-16 lg:py-24 bg-transparent overflow-x-clip scroll-mt-20"
       id="Portofolio"
     >
-      {/* Header section */}
+      <div className="max-w-7xl mx-auto">
+        {/* Header section */}
       <div
         className="text-center pb-10"
         data-aos="fade-up"
@@ -210,7 +211,7 @@ export default function Portofolio() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex flex-col items-center justify-center py-4 px-2 text-xs sm:text-sm font-medium transition-colors border-b-2 ${
+                  className={`flex flex-col items-center justify-center py-3 sm:py-4 px-1.5 sm:px-3 text-[11px] sm:text-sm leading-tight text-center font-medium transition-colors border-b-2 ${
                     isSelected
                       ? "border-[#F59E0B] text-[#F4F4F6]"
                       : "border-transparent text-[#B4B9C7] hover:text-[#F4F4F6]"
@@ -266,7 +267,7 @@ export default function Portofolio() {
               })}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-5 w-full">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 lg:gap-6 w-full">
               {displayedProjects.map((project, index) => (
                 <div
                   key={project.id}
@@ -306,7 +307,7 @@ export default function Portofolio() {
         {/* Tab 1: Client & Enterprise Systems (3 Official Clients) */}
         {activeTab === 1 && (
           <div className="py-2">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
               {CLIENT_SYSTEMS.map((item) => (
                 <article
                   key={item.id}
@@ -375,7 +376,7 @@ export default function Portofolio() {
         {/* Tab 2: Tech Stack */}
         {activeTab === 2 && (
           <div className="py-2 pb-12">
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5 w-full">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5 sm:gap-4 lg:gap-5 w-full">
               {TECH_STACKS.map((stack) => (
                 <TechStackIcon
                   key={stack.language}
@@ -386,6 +387,7 @@ export default function Portofolio() {
             </div>
           </div>
         )}
+      </div>
       </div>
     </div>
   );

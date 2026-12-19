@@ -71,10 +71,10 @@ const OrbitalPortrait = () => {
 
   const cx = dims.width / 2;
   const cy = dims.height * 0.59;
-  // Keep orbit radius strictly inside container so mobile 390px never overflows
-  const rx = Math.min(dims.width * 0.42, 184);
+  // Keep orbit radius strictly inside container so mobile 360px never overflows
+  const rx = Math.min(dims.width * 0.41, 180);
   const ry = rx * 0.30;
-  const badgeHalf = dims.width < 360 ? 20 : 23;
+  const badgeHalf = dims.width < 380 ? 19 : 23;
 
   useEffect(() => {
     const count = ORBIT_STACK.length;
@@ -147,7 +147,7 @@ const OrbitalPortrait = () => {
         {/* 3-Layer Editorial Orbital Portrait Stage (No enclosing circular crop) */}
         <div
           ref={stageRef}
-          className="relative w-full h-[380px] sm:h-[440px] lg:h-[470px] flex items-end justify-center overflow-hidden sm:overflow-visible"
+          className="relative w-full h-[350px] sm:h-[420px] lg:h-[460px] flex items-end justify-center overflow-hidden sm:overflow-visible"
         >
           {/* Layer 0: Architectural outlined display name watermark */}
           <svg
@@ -214,7 +214,7 @@ const OrbitalPortrait = () => {
             alt="Rusdi Fadli Nuryuda — Fullstack Multiplatform, AI Computer Vision & IoT Engineer"
             itemProp="image"
             loading="eager"
-            className="relative z-20 h-[340px] sm:h-[400px] lg:h-[435px] w-auto object-contain pointer-events-none select-none"
+            className="relative z-20 h-[310px] sm:h-[385px] lg:h-[425px] w-auto object-contain pointer-events-none select-none"
             style={{
               maskImage:
                 "linear-gradient(to bottom, #000000 76%, transparent 100%)",

@@ -89,9 +89,9 @@ const Navbar = () => {
           : "bg-transparent border-transparent"
       }`}
     >
-      <div className="mx-auto px-[5%] sm:px-[5%] lg:px-[10%]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
         <div className="flex items-center justify-between h-16">
-          <div className="flex-shrink-0">
+          <div className="min-w-0 flex-shrink-0">
             <a
               href="/#Home"
               onClick={(e) => scrollToSection(e, "#Home")}
@@ -102,7 +102,7 @@ const Navbar = () => {
           </div>
 
           <div className="hidden md:flex items-center">
-            <div className="ml-8 flex items-center space-x-8">
+            <div className="md:ml-4 lg:ml-8 flex items-center space-x-5 lg:space-x-8">
               {NAV_ITEMS.map((item) => {
                 const active = activeSection === item.href.substring(1);
                 return (
@@ -139,7 +139,7 @@ const Navbar = () => {
               aria-label={isLight ? "Switch to dark mode" : "Switch to light mode"}
               aria-pressed={isLight}
               title={isLight ? "Switch to dark mode" : "Switch to light mode"}
-              className="ml-6 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#11131B] border border-white/15 hover:border-[#F59E0B] text-xs font-mono font-medium text-[#F4F4F6] transition-colors cursor-pointer"
+              className="ml-4 lg:ml-6 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#11131B] border border-white/15 hover:border-[#F59E0B] text-xs font-mono font-medium text-[#F4F4F6] transition-colors cursor-pointer"
             >
               {isLight ? (
                 <>

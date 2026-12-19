@@ -143,7 +143,7 @@ const ProjectDetails = () => {
         <meta name="description" content={project.summary} />
       </Helmet>
 
-      <div className="min-h-screen bg-transparent px-4 sm:px-6 relative overflow-hidden pt-16">
+      <div className="min-h-screen bg-transparent px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 relative overflow-x-clip pt-20 sm:pt-24">
         <div className="relative z-10 max-w-7xl mx-auto py-8 md:py-16">
           <div className="flex items-center space-x-3 md:space-x-4 mb-8 md:mb-12">
             <button
@@ -200,7 +200,7 @@ const ProjectDetails = () => {
                 {project.demoUrl && (
                   <Link
                     to={project.demoUrl}
-                    className="inline-flex items-center space-x-2 px-6 py-3 bg-[#F59E0B] hover:bg-[#D97706] text-[#090A0F] font-semibold rounded-xl transition-colors text-sm md:text-base"
+                    className="w-full sm:w-auto justify-center inline-flex items-center space-x-2 px-6 py-3 bg-[#F59E0B] hover:bg-[#D97706] text-[#090A0F] font-semibold rounded-xl transition-colors text-sm md:text-base"
                   >
                     <Play className="w-4 h-4 fill-current" />
                     <span>Buka Live Interactive Demo</span>
@@ -211,7 +211,7 @@ const ProjectDetails = () => {
                   href={consultUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center space-x-2 px-6 py-3 rounded-xl transition-colors text-sm md:text-base ${
+                  className={`w-full sm:w-auto justify-center inline-flex items-center space-x-2 px-6 py-3 rounded-xl transition-colors text-sm md:text-base ${
                     project.demoUrl
                       ? "bg-[#11131B] hover:border-amber-400/50 text-[#F4F4F6] border border-white/15"
                       : "bg-[#F59E0B] hover:bg-[#D97706] text-[#090A0F] font-semibold"
@@ -225,7 +225,7 @@ const ProjectDetails = () => {
                   href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center space-x-2 px-6 py-3 bg-[#11131B] hover:border-amber-400/50 text-[#F4F4F6] rounded-xl transition-colors border border-white/15 text-sm md:text-base"
+                  className="w-full sm:w-auto justify-center inline-flex items-center space-x-2 px-6 py-3 bg-[#11131B] hover:border-amber-400/50 text-[#F4F4F6] rounded-xl transition-colors border border-white/15 text-sm md:text-base"
                 >
                   <Github className="w-4 h-4 text-[#F59E0B]" />
                   <span>GitHub</span>

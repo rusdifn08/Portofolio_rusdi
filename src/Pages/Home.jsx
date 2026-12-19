@@ -9,7 +9,7 @@ import HeroVisual from "../components/HeroVisual";
 
 const StatusLine = memo(() => (
   <div
-    className="inline-flex items-center text-xs font-mono text-[#B4B9C7]"
+    className="inline-flex items-center text-[11px] sm:text-xs font-mono text-[#B4B9C7] leading-relaxed"
     data-aos="fade-up"
     data-aos-delay="120"
   >
@@ -21,7 +21,7 @@ const StatusLine = memo(() => (
 
 const MainTitle = memo(() => (
   <div data-aos="fade-up" data-aos-delay="180">
-    <h1 className="font-display text-[26px] sm:text-4xl lg:text-[38px] xl:text-[46px] 2xl:text-[52px] font-semibold tracking-[-0.025em] leading-[1.08]">
+    <h1 className="font-display text-[clamp(1.45rem,6.3vw,2.75rem)] lg:text-[clamp(1.9rem,3.05vw,3.2rem)] font-semibold tracking-[-0.025em] leading-[1.08]">
       <span className="text-[#F4F4F6] block whitespace-nowrap">
         Fullstack Multiplatform
       </span>
@@ -117,7 +117,7 @@ const Home = () => {
       </Helmet>
 
       <div
-        className="min-h-screen bg-transparent overflow-hidden px-5 sm:px-8 lg:px-16 xl:px-24"
+        className="min-h-[100svh] bg-transparent overflow-x-clip px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16"
         id="Home"
       >
         <div
@@ -125,11 +125,11 @@ const Home = () => {
             isLoaded ? "opacity-100" : "opacity-0"
           }`}
         >
-          <div className="container mx-auto min-h-screen">
-            <div className="flex flex-col lg:flex-row items-center justify-center min-h-screen pt-24 pb-16 lg:py-0 lg:justify-between gap-10 lg:gap-12">
+          <div className="max-w-7xl mx-auto min-h-[100svh] flex flex-col justify-center">
+            <div className="flex flex-col lg:flex-row items-center justify-center lg:justify-between pt-24 sm:pt-28 lg:pt-24 xl:pt-28 pb-12 sm:pb-16 lg:pb-14 gap-10 lg:gap-8 xl:gap-12">
               {/* Left Column */}
-              <div className="w-full lg:w-[46%] text-left order-1">
-                <div className="space-y-5">
+              <div className="w-full lg:w-[46%] min-w-0 text-left order-1">
+                <div className="space-y-4 sm:space-y-5">
                   <StatusLine />
                   <MainTitle />
 
@@ -162,7 +162,7 @@ const Home = () => {
 
                   {/* Description */}
                   <p
-                    className="text-base sm:text-lg text-[#B4B9C7] max-w-xl leading-relaxed"
+                    className="text-sm sm:text-base lg:text-lg text-[#B4B9C7] max-w-xl leading-relaxed"
                     data-aos="fade-up"
                     data-aos-delay="300"
                   >
@@ -195,7 +195,7 @@ const Home = () => {
 
                   {/* Social Links */}
                   <div
-                    className="hidden sm:flex gap-3 justify-start pt-1"
+                    className="flex gap-2.5 sm:gap-3 justify-start pt-1"
                     data-aos="fade-up"
                     data-aos-delay="420"
                   >
@@ -208,7 +208,7 @@ const Home = () => {
 
               {/* Right Column - Frameless Complex Hero Motion Graphics Stage */}
               <div
-                className="w-full lg:w-[54%] h-auto lg:h-[560px] xl:h-[620px] relative flex items-center justify-center order-2 mt-4 lg:mt-0"
+                className="w-full lg:w-[54%] min-w-0 h-auto relative flex items-center justify-center order-2 mt-2 lg:mt-0"
                 data-aos="fade-up"
                 data-aos-delay="260"
               >

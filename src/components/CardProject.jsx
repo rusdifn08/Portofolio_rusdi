@@ -20,7 +20,7 @@ const CardProject = ({
 
   return (
     <article className="group relative w-full h-full rounded-2xl bg-[#11131B] border border-white/10 hover:border-amber-400/45 transition-colors duration-150 overflow-hidden flex flex-col">
-      <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
         <div>
           <ProjectImageCarousel
             images={slideImages}
@@ -41,8 +41,8 @@ const CardProject = ({
           </div>
         </div>
 
-        <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
-          <span className="text-[#10B981] font-mono text-xs font-medium truncate">
+        <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2.5">
+          <span className="text-[#10B981] font-mono text-xs font-medium truncate min-w-0">
             {Badge}
           </span>
 

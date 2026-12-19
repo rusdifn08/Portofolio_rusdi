@@ -45,7 +45,7 @@ const ContactPage = () => {
 
   return (
     <div
-      className="px-5 sm:px-8 lg:px-16 xl:px-24 py-16 lg:py-24 scroll-mt-20"
+      className="px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 py-16 lg:py-24 overflow-x-clip scroll-mt-20"
       id="Contact"
     >
       <div className="text-center mb-10 lg:mb-12 px-4">
@@ -66,9 +66,9 @@ const ContactPage = () => {
       </div>
 
       <div className="h-auto flex items-center justify-center">
-        <div className="container grid grid-cols-1 lg:grid-cols-[44%_56%] 2xl:grid-cols-[38%_62%] gap-6 lg:gap-8 items-start">
+        <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Left Panel: Form + Direct Contacts */}
-          <div className="bg-[#11131B] rounded-2xl p-6 sm:p-8 border border-white/10">
+          <div className="lg:col-span-5 bg-[#11131B] rounded-2xl p-5 sm:p-7 lg:p-8 border border-white/10">
             <div className="mb-6 space-y-1.5">
               <h3 className="font-display text-2xl font-medium text-[#F4F4F6]">
                 Kirim Pesan
@@ -154,7 +154,9 @@ const ContactPage = () => {
           </div>
 
           {/* Right Panel: Guestbook */}
-          <Komentar />
+          <div className="lg:col-span-7 min-w-0">
+            <Komentar />
+          </div>
         </div>
       </div>
     </div>

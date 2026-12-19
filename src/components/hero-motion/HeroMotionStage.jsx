@@ -87,10 +87,11 @@ const HeroMotionStage = () => {
 
   return (
     <div
-      className="relative w-full max-w-[680px] flex flex-col items-center justify-center select-none focus:outline-none"
+      className="relative w-full max-w-[540px] lg:max-w-[580px] xl:max-w-[650px] flex flex-col items-center justify-center select-none focus:outline-none"
       onMouseEnter={() => setIsPaused(true)}
       onMouseMove={handlePointerMove}
       onMouseLeave={handlePointerLeave}
+      onBlur={handlePointerLeave}
       onKeyDown={handleKeyDown}
       tabIndex={0}
       aria-label="Interactive showcase of 8 production systems"
@@ -227,8 +228,8 @@ const HeroMotionStage = () => {
       </div>
 
       {/* Minimal Caption & Interactive Controls Directly Beneath Stage */}
-      <div className="mt-2 w-full flex flex-col items-center gap-2.5 text-center">
-        <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-mono">
+      <div className="mt-2 w-full flex flex-col items-center gap-2.5 text-center px-2">
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-mono">
           <span className="w-2 h-2 rounded-full bg-[#10B981] shrink-0" />
           <span className="text-[#F4F4F6] font-semibold">{current.title}</span>
           <span className="text-[#F59E0B]">·</span>
@@ -240,9 +241,9 @@ const HeroMotionStage = () => {
             type="button"
             onClick={() => selectScene(activeIdx - 1)}
             aria-label="Previous project animation"
-            className="w-6 h-6 rounded-full bg-[#11131B] border border-white/15 hover:border-[#F59E0B] text-[#B4B9C7] hover:text-[#F4F4F6] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-[#11131B] border border-white/15 hover:border-[#F59E0B] text-[#B4B9C7] hover:text-[#F4F4F6] flex items-center justify-center transition-colors cursor-pointer"
           >
-            <ChevronLeft className="w-3.5 h-3.5" />
+            <ChevronLeft className="w-4 h-4" />
           </button>
 
           <div
@@ -289,9 +290,9 @@ const HeroMotionStage = () => {
             type="button"
             onClick={() => selectScene(activeIdx + 1)}
             aria-label="Next project animation"
-            className="w-6 h-6 rounded-full bg-[#11131B] border border-white/15 hover:border-[#F59E0B] text-[#B4B9C7] hover:text-[#F4F4F6] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-[#11131B] border border-white/15 hover:border-[#F59E0B] text-[#B4B9C7] hover:text-[#F4F4F6] flex items-center justify-center transition-colors cursor-pointer"
           >
-            <ChevronRight className="w-3.5 h-3.5" />
+            <ChevronRight className="w-4 h-4" />
           </button>
         </div>
       </div>
