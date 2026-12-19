@@ -1,108 +1,97 @@
-import React, { useState, useEffect, useCallback, memo } from "react"
-import { Helmet } from "react-helmet-async"
-import { Github, Linkedin, Mail, ExternalLink, Instagram, Sparkles } from "lucide-react"
-import AOS from 'aos'
-import 'aos/dist/aos.css'
+import React, { useState, useEffect, memo } from "react";
+import { Helmet } from "react-helmet-async";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { Github, Mail, ArrowUpRight, MessageCircle } from "lucide-react";
+import AOS from "aos";
+import "aos/dist/aos.css";
+import { profile } from "../data/profile";
+import HeroVisual from "../components/HeroVisual";
 
-const StatusBadge = memo(() => (
-  <div className="inline-block animate-float lg:mx-0" data-aos="zoom-in" data-aos-delay="400">
-    <div className="relative group">
-      <div className="absolute -inset-0.5 bg-gradient-to-r from-[#6366f1] to-[#a855f7] rounded-full blur opacity-30 group-hover:opacity-50 transition duration-1000"></div>
-      <div className="relative px-3 sm:px-4 py-2 rounded-full bg-black/40 backdrop-blur-xl border border-white/10">
-        <span className="bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-transparent bg-clip-text sm:text-sm text-[0.7rem] font-medium flex items-center">
-          <Sparkles className="sm:w-4 sm:h-4 w-3 h-3 mr-2 text-blue-400" />
-          Ready to Innovate
-        </span>
-      </div>
-    </div>
+const StatusLine = memo(() => (
+  <div
+    className="inline-flex items-center text-xs font-mono text-[#B4B9C7]"
+    data-aos="fade-up"
+    data-aos-delay="120"
+  >
+    <span>
+      {profile.studio} · {profile.location} · Ready for Innovation
+    </span>
   </div>
 ));
 
 const MainTitle = memo(() => (
-  <div className="space-y-2" data-aos="fade-up" data-aos-delay="600">
-    <h1 className="text-5xl sm:text-6xl md:text-6xl lg:text-6xl xl:text-7xl font-bold tracking-tight">
-      <span className="relative inline-block">
-        <span className="absolute -inset-2 bg-gradient-to-r from-[#6366f1] to-[#a855f7] blur-2xl opacity-20"></span>
-        <span className="relative bg-gradient-to-r from-white via-blue-100 to-purple-200 bg-clip-text text-transparent">
-          Frontend
-        </span>
+  <div data-aos="fade-up" data-aos-delay="180">
+    <h1 className="font-display text-[26px] sm:text-4xl lg:text-[38px] xl:text-[46px] 2xl:text-[52px] font-semibold tracking-[-0.025em] leading-[1.08]">
+      <span className="text-[#F4F4F6] block whitespace-nowrap">
+        Fullstack Multiplatform
       </span>
-      <br />
-      <span className="relative inline-block mt-2">
-        <span className="absolute -inset-2 bg-gradient-to-r from-[#6366f1] to-[#a855f7] blur-2xl opacity-20"></span>
-        <span className="relative bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-transparent">
-          Developer
-        </span>
-      </span>
+      <span className="text-[#F59E0B] block mt-1">Engineer</span>
     </h1>
   </div>
 ));
 
-const TechStack = memo(({ tech }) => (
-  <div className="px-4 py-2 hidden sm:block rounded-full bg-white/5 backdrop-blur-sm border border-white/10 text-sm text-gray-300 hover:bg-white/10 transition-colors">
-    {tech}
-  </div>
-));
-
-const CTAButton = memo(({ href, text, icon: Icon }) => (
-  <a href={href}>
-    <button className="group relative w-[160px]">
-      <div className="absolute -inset-0.5 bg-gradient-to-r from-[#4f52c9] to-[#8644c5] rounded-xl opacity-50 blur-md group-hover:opacity-90 transition-all duration-700"></div>
-      <div className="relative h-11 bg-[#030014] backdrop-blur-xl rounded-lg border border-white/10 leading-none overflow-hidden">
-        <div className="absolute inset-0 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 bg-gradient-to-r from-[#4f52c9]/20 to-[#8644c5]/20"></div>
-        <span className="absolute inset-0 flex items-center justify-center gap-2 text-sm group-hover:gap-3 transition-all duration-300">
-          <span className="bg-gradient-to-r from-gray-200 to-white bg-clip-text text-transparent font-medium z-10">
-            {text}
-          </span>
-          <Icon className={`w-4 h-4 text-gray-200 ${text === 'Contact' ? 'group-hover:translate-x-1' : 'group-hover:rotate-45'} transform transition-all duration-300 z-10`} />
-        </span>
-      </div>
-    </button>
+const CTAButton = memo(({ href, text, icon: Icon, primary = false }) => (
+  <a
+    href={href}
+    className={`group px-5 h-11 rounded-lg border font-medium text-sm inline-flex items-center justify-center gap-2 transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98] ${
+      primary
+        ? "bg-[#F59E0B] border-[#F59E0B] text-[#090A0F] font-semibold hover:bg-[#D97706] hover:border-[#D97706]"
+        : "btn-surface-depth bg-[#11131B] border-white/15 text-[#F4F4F6] hover:border-amber-400/50"
+    }`}
+  >
+    <span>{text}</span>
+    <Icon className="w-4 h-4 shrink-0" strokeWidth={1.5} />
   </a>
 ));
 
 const SocialLink = memo(({ icon: Icon, link, label }) => (
-  <a href={link} target="_blank" rel="noopener noreferrer" aria-label={label}>
-    <button className="group relative p-3"
-      aria-label={label}>
-      <div className="absolute inset-0 bg-gradient-to-r from-[#6366f1] to-[#a855f7] rounded-xl blur opacity-20 group-hover:opacity-40 transition duration-300"></div>
-      <div className="relative rounded-xl bg-black/50 backdrop-blur-xl p-2 flex items-center justify-center border border-white/10 group-hover:border-white/20 transition-all duration-300">
-        <Icon className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" />
-      </div>
-    </button>
+  <a
+    href={link}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={label}
+    className="w-10 h-10 rounded-lg bg-[#11131B] inline-flex items-center justify-center border border-white/10 text-[#B4B9C7] hover:text-[#F59E0B] hover:border-amber-400/40 transition-colors duration-150 active:scale-[0.98]"
+  >
+    <Icon className="w-[18px] h-[18px]" strokeWidth={1.5} />
   </a>
 ));
 
-const TYPING_SPEED = 100;
-const ERASING_SPEED = 50;
-const PAUSE_DURATION = 2000;
-const WORDS = ["Network & Telecom Student", "Tech Enthusiast"];
-const TECH_STACK = ["React", "Javascript", "Node.js", "Tailwind"];
+const ROLES = [
+  "Fullstack Multiplatform Developer",
+  "AI Engineer · Computer Vision",
+  "Internet of Things (IoT) Engineer",
+  "Founder of Supernova Labs Studio",
+];
+
+const CAPABILITY_SUMMARY =
+  "Fullstack Multiplatform · AI Computer Vision · Industrial IoT · Rust & Flutter";
+
 const SOCIAL_LINKS = [
-  { icon: Github, link: "https://github.com/EkiZR", label: "GitHub Profile" },
-  { icon: Linkedin, link: "https://www.linkedin.com/in/ekizr/", label: "LinkedIn Profile" },
-  { icon: Instagram, link: "https://www.instagram.com/ekizr_/?hl=id", label: "Instagram Profile" }
+  { icon: Github, link: profile.github, label: "GitHub Profile" },
+  {
+    icon: MessageCircle,
+    link: `https://wa.me/${profile.whatsapp}`,
+    label: "WhatsApp Rusdi Fadli Nuryuda",
+  },
+  {
+    icon: Mail,
+    link: `mailto:${profile.email}`,
+    label: "Email Rusdi Fadli Nuryuda",
+  },
 ];
 
 const Home = () => {
-  const [text, setText] = useState("")
-  const [isTyping, setIsTyping] = useState(true)
-  const [wordIndex, setWordIndex] = useState(0)
-  const [charIndex, setCharIndex] = useState(0)
-  const [isLoaded, setIsLoaded] = useState(false)
-  const [isHovering, setIsHovering] = useState(false)
+  const prefersReduced = useReducedMotion();
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     const initAOS = () => {
-      AOS.init({
-        once: true,
-        offset: 10,
-      });
+      AOS.init({ once: true, offset: 12 });
     };
-
     initAOS();
-    window.addEventListener('resize', initAOS);
-    return () => window.removeEventListener('resize', initAOS);
+    window.addEventListener("resize", initAOS);
+    return () => window.removeEventListener("resize", initAOS);
   }, []);
 
   useEffect(() => {
@@ -110,144 +99,120 @@ const Home = () => {
     return () => setIsLoaded(false);
   }, []);
 
-  const handleTyping = useCallback(() => {
-    if (isTyping) {
-      if (charIndex < WORDS[wordIndex].length) {
-        setText(prev => prev + WORDS[wordIndex][charIndex]);
-        setCharIndex(prev => prev + 1);
-      } else {
-        setTimeout(() => setIsTyping(false), PAUSE_DURATION);
-      }
-    } else {
-      if (charIndex > 0) {
-        setText(prev => prev.slice(0, -1));
-        setCharIndex(prev => prev - 1);
-      } else {
-        setWordIndex(prev => (prev + 1) % WORDS.length);
-        setIsTyping(true);
-      }
-    }
-  }, [charIndex, isTyping, wordIndex]);
-
   useEffect(() => {
-    const timeout = setTimeout(
-      handleTyping,
-      isTyping ? TYPING_SPEED : ERASING_SPEED
-    );
-    return () => clearTimeout(timeout);
-  }, [handleTyping]);
+    if (prefersReduced) return undefined;
+    const timer = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % ROLES.length);
+    }, 2800);
+    return () => clearInterval(timer);
+  }, [prefersReduced]);
 
   return (
     <>
       <Helmet>
-        <title>Eki Zulfar Rachman — Frontend Web Developer</title>
-        <meta name="description" content="Website resmi Eki Zulfar Rachman, Front-End Web Developer. Saya berfokus pada penciptaan pengalaman digital yang menarik dan selalu berupaya memberikan solusi terbaik dalam setiap proyek yang saya kerjakan." />
-     <meta name="robots" content="index, follow" />
-        <link rel="canonical" href="https://ekizr.com" />
-        <meta property="og:title" content="Eki Zulfar Rachman — Frontend Web Developer" />
-     <meta property="og:description" content="Website resmi dan portofolio Eki Zulfar Rachman, Front-End Web Developer." />
-        <meta property="og:url" content="https://ekizr.com" />
-        <meta property="og:type" content="website" />
-        <script type="application/ld+json">{`
-          {
-            "@context": "https://schema.org",
-            "@type": "Person",
-            "name": "Eki Zulfar Rachman",
-            "jobTitle": "Frontend Developer",
-            "url": "https://ekizr.com",
-            "sameAs": [
-              "https://github.com/EkiZR",
-              "https://www.linkedin.com/in/ekizr/",
-              "https://www.instagram.com/ekizr_/"
-            ]
-          }
-        `}</script>
+        <title>
+          {profile.name} — {profile.role} | {profile.studio}
+        </title>
+        <meta name="description" content={profile.bioShort} />
       </Helmet>
 
-      <div className="min-h-screen bg-[#030014] overflow-hidden px-[5%] sm:px-[5%] lg:px-[10%]" id="Home">
-        <div className={`relative z-10 transition-all duration-1000 ${isLoaded ? "opacity-100" : "opacity-0"}`}>
+      <div
+        className="min-h-screen bg-transparent overflow-hidden px-5 sm:px-8 lg:px-16 xl:px-24"
+        id="Home"
+      >
+        <div
+          className={`relative z-10 transition-opacity duration-500 ${
+            isLoaded ? "opacity-100" : "opacity-0"
+          }`}
+        >
           <div className="container mx-auto min-h-screen">
-            <div className="flex flex-col lg:flex-row items-center justify-center h-screen md:justify-between gap-0 sm:gap-12 lg:gap-20">
+            <div className="flex flex-col lg:flex-row items-center justify-center min-h-screen pt-24 pb-16 lg:py-0 lg:justify-between gap-10 lg:gap-12">
               {/* Left Column */}
-              <div className="w-full lg:w-1/2 space-y-6 sm:space-y-8 text-left lg:text-left order-1 lg:order-1 lg:mt-0"
-                data-aos="fade-right"
-                data-aos-delay="200">
-                <div className="space-y-4 sm:space-y-6">
-                  <StatusBadge />
+              <div className="w-full lg:w-[46%] text-left order-1">
+                <div className="space-y-5">
+                  <StatusLine />
                   <MainTitle />
 
-                  {/* Typing Effect */}
-                  <div className="h-8 flex items-center" data-aos="fade-up" data-aos-delay="800">
-                    <span className="text-xl md:text-2xl bg-gradient-to-r from-gray-100 to-gray-300 bg-clip-text text-transparent font-light">
-                      {text}
-                    </span>
-                    <span className="w-[3px] h-6 bg-gradient-to-t from-[#6366f1] to-[#a855f7] ml-1 animate-blink"></span>
+                  {/* Smooth Role Switcher */}
+                  <div
+                    className="min-h-[28px] flex items-center overflow-hidden"
+                    data-aos="fade-up"
+                    data-aos-delay="240"
+                  >
+                    <AnimatePresence mode="wait">
+                      <motion.span
+                        key={ROLES[roleIndex]}
+                        initial={
+                          prefersReduced ? { opacity: 1 } : { opacity: 0, y: 8 }
+                        }
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={
+                          prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }
+                        }
+                        transition={{
+                          duration: 0.22,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="font-mono text-sm sm:text-base text-[#10B981] font-medium"
+                      >
+                        {ROLES[roleIndex]}
+                      </motion.span>
+                    </AnimatePresence>
                   </div>
 
                   {/* Description */}
-                  <p className="text-base md:text-lg text-gray-400 max-w-xl leading-relaxed font-light"
+                  <p
+                    className="text-base sm:text-lg text-[#B4B9C7] max-w-xl leading-relaxed"
                     data-aos="fade-up"
-                    data-aos-delay="1000">
-                    Menciptakan Website Yang Inovatif, Fungsional, dan User-Friendly untuk Solusi Digital.
+                    data-aos-delay="300"
+                  >
+                    {profile.bioShort}
                   </p>
 
-                  {/* Tech Stack */}
-                  <div className="flex flex-wrap gap-3 justify-start" data-aos="fade-up" data-aos-delay="1200">
-                    {TECH_STACK.map((tech, index) => (
-                      <TechStack key={index} tech={tech} />
-                    ))}
-                  </div>
+                  {/* Quiet Capability Line (replaces pill clutter) */}
+                  <p
+                    className="hidden sm:block font-mono text-xs text-[#8E95A8] leading-relaxed"
+                    data-aos="fade-up"
+                    data-aos-delay="340"
+                  >
+                    {CAPABILITY_SUMMARY}
+                  </p>
 
-                  {/* CTA Buttons */}
-                  <div className="flex flex-row gap-3 w-full justify-start" data-aos="fade-up" data-aos-delay="1400">
-                    <CTAButton href="#Portofolio" text="Projects" icon={ExternalLink} />
+                  {/* Primary & Secondary Actions */}
+                  <div
+                    className="flex flex-wrap gap-3 w-full justify-start pt-2"
+                    data-aos="fade-up"
+                    data-aos-delay="380"
+                  >
+                    <CTAButton
+                      href="#Portofolio"
+                      text="Projects"
+                      icon={ArrowUpRight}
+                      primary
+                    />
                     <CTAButton href="#Contact" text="Contact" icon={Mail} />
                   </div>
 
                   {/* Social Links */}
-                  <div className="hidden sm:flex gap-4 justify-start" data-aos="fade-up" data-aos-delay="1600">
-                    {SOCIAL_LINKS.map((social, index) => (
-                      <SocialLink key={index} {...social} />
+                  <div
+                    className="hidden sm:flex gap-3 justify-start pt-1"
+                    data-aos="fade-up"
+                    data-aos-delay="420"
+                  >
+                    {SOCIAL_LINKS.map((social) => (
+                      <SocialLink key={social.label} {...social} />
                     ))}
                   </div>
                 </div>
               </div>
 
-              {/* Right Column - WebM Video */}
-              <div className="w-full py-0 md:py-[10%] sm:py-0 lg:w-1/2 h-[260px] sm:h-[400px] lg:h-[600px] xl:h-[750px] relative flex items-center justify-center order-2 lg:order-2  mt-5 sm:mt-0"
-                onMouseEnter={() => setIsHovering(true)}
-                onMouseLeave={() => setIsHovering(false)}
-                data-aos="fade-left"
-                data-aos-delay="600">
-                <div className="relative w-full opacity-90">
-                  <div className={`absolute inset-0 bg-gradient-to-r from-[#6366f1]/10 to-[#a855f7]/10 rounded-3xl blur-3xl transition-all duration-700 ease-in-out ${
-                    isHovering ? "opacity-50 scale-105" : "opacity-20 scale-100"
-                  }`}>
-                  </div>
-
-                  <div className={`relative lg:left-12 z-10 w-full opacity-90 transform transition-transform duration-500 ${
-                    isHovering ? "scale-105" : "scale-100"
-                  }`}>
-                    <img
-                      src="Animation1.gif"
-                      alt="Developer Animation"
-                      className={`w-full h-full object-contain transition-all duration-500 ${
-                        isHovering 
-                          ? "scale-[95%] sm:scale-[90%] md:scale-[90%] lg:scale-[90%] rotate-2" 
-                          : "scale-[90%] sm:scale-[80%] md:scale-[80%] lg:scale-[80%]"
-                      }`}
-                    />
-                  </div>
-
-                  <div className={`absolute inset-0 pointer-events-none transition-all duration-700 ${
-                    isHovering ? "opacity-50" : "opacity-20"
-                  }`}>
-                    <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-gradient-to-br from-indigo-500/10 to-purple-500/10 blur-3xl animate-[pulse_6s_cubic-bezier(0.4,0,0.6,1)_infinite] transition-all duration-700 ${
-                      isHovering ? "scale-110" : "scale-100"
-                    }`}>
-                    </div>
-                  </div>
-                </div>
+              {/* Right Column - Frameless Complex Hero Motion Graphics Stage */}
+              <div
+                className="w-full lg:w-[54%] h-auto lg:h-[560px] xl:h-[620px] relative flex items-center justify-center order-2 mt-4 lg:mt-0"
+                data-aos="fade-up"
+                data-aos-delay="260"
+              >
+                <HeroVisual />
               </div>
             </div>
           </div>

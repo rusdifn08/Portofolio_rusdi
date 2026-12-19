@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="g-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1117"/>
+      <stop offset="100%" stop-color="#111A24"/>
+    </linearGradient>
+    <pattern id="g-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1E293B" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#g-bg)"/>
+  <rect width="1200" height="750" fill="url(#g-grid)" opacity="0.45"/>
+
+  <!-- Top Chrome Bar -->
+  <rect x="44" y="38" width="1112" height="62" rx="10" fill="#131C26" stroke="#253445" stroke-width="1.5"/>
+  <circle cx="74" cy="69" r="6" fill="#22C55E"/>
+  <text x="94" y="74" fill="#F1F5F9" font-family="ui-monospace, monospace" font-size="16" font-weight="600">GISTEX RFID MONITORING v2 // PT. GISTEX GARMENT INDONESIA</text>
+  <rect x="820" y="53" width="90" height="32" rx="6" fill="#1D4ED8" fill-opacity="0.22" stroke="#3B82F6"/>
+  <text x="865" y="74" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="13">CLN · LIVE</text>
+  <rect x="922" y="53" width="102" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+  <text x="973" y="74" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="13">MJL · SYNC</text>
+  <rect x="1036" y="53" width="102" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+  <text x="1087" y="74" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="13">MJL2 · 8001</text>
+
+  <!-- KPI Row -->
+  <g font-family="system-ui, sans-serif">
+    <rect x="44" y="122" width="262" height="122" rx="10" fill="#131C26" stroke="#253445"/>
+    <text x="66" y="152" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="13">DRYROOM SCAN IN/OUT</text>
+    <text x="66" y="204" fill="#F8FAFC" font-size="38" font-weight="700">14,820</text>
+    <text x="66" y="228" fill="#34D399" font-family="ui-monospace, monospace" font-size="12">MQTT + WS STREAM · 99.4% OK</text>
+
+    <rect x="327" y="122" width="262" height="122" rx="10" fill="#131C26" stroke="#253445"/>
+    <text x="349" y="152" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="13">FINISHING &amp; QC GOOD</text>
+    <text x="349" y="204" fill="#F8FAFC" font-size="38" font-weight="700">13,945</text>
+    <text x="349" y="228" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="12">LINE 01–18 · SHIFT PAGI</text>
+
+    <rect x="610" y="122" width="262" height="122" rx="10" fill="#131C26" stroke="#253445"/>
+    <text x="632" y="152" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="13">FOLDING CHECKOUT</text>
+    <text x="632" y="204" fill="#F8FAFC" font-size="38" font-weight="700">12,610</text>
+    <text x="632" y="228" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="12">WO #GX-4092 · EXPORT READY</text>
+
+    <rect x="893" y="122" width="263" height="122" rx="10" fill="#131C26" stroke="#7F1D1D"/>
+    <text x="915" y="152" fill="#FCA5A5" font-family="ui-monospace, monospace" font-size="13">REJECT ROOM TRACE</text>
+    <text x="915" y="204" fill="#F87171" font-size="38" font-weight="700">142</text>
+    <text x="915" y="228" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">0.95% DEFECT RATE · EXCELJS</text>
+  </g>
+
+  <!-- Main Hourly Production Chart -->
+  <rect x="44" y="266" width="710" height="440" rx="10" fill="#131C26" stroke="#253445"/>
+  <text x="70" y="302" fill="#F1F5F9" font-family="system-ui, sans-serif" font-size="18" font-weight="600">Hourly Line Output vs Work Order Target</text>
+  <text x="70" y="324" fill="#64748B" font-family="ui-monospace, monospace" font-size="12">TanStack Query · Recharts Live Telemetry · MySQL2 + Express Proxy</text>
+  <!-- Gridlines -->
+  <line x1="70" y1="370" x2="724" y2="370" stroke="#1E293B" stroke-dasharray="4 4"/>
+  <line x1="70" y1="440" x2="724" y2="440" stroke="#1E293B" stroke-dasharray="4 4"/>
+  <line x1="70" y1="510" x2="724" y2="510" stroke="#1E293B" stroke-dasharray="4 4"/>
+  <line x1="70" y1="580" x2="724" y2="580" stroke="#1E293B" stroke-dasharray="4 4"/>
+  <line x1="70" y1="648" x2="724" y2="648" stroke="#334155"/>
+  <!-- Bars -->
+  <g fill="#3B82F6">
+    <rect x="88" y="490" width="44" height="158" rx="4" opacity="0.85"/>
+    <rect x="164" y="445" width="44" height="203" rx="4" opacity="0.9"/>
+    <rect x="240" y="410" width="44" height="238" rx="4"/>
+    <rect x="316" y="430" width="44" height="218" rx="4" opacity="0.9"/>
+    <rect x="392" y="385" width="44" height="263" rx="4"/>
+    <rect x="468" y="362" width="44" height="286" rx="4" fill="#22C55E"/>
+    <rect x="544" y="395" width="44" height="253" rx="4"/>
+    <rect x="620" y="378" width="44" height="270" rx="4" fill="#22C55E"/>
+  </g>
+  <polyline points="110,482 186,438 262,404 338,422 414,376 490,352 566,386 642,368" fill="none" stroke="#FBBF24" stroke-width="3"/>
+  <g fill="#94A3B8" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">
+    <text x="110" y="672">08:00</text><text x="186" y="672">09:00</text><text x="262" y="672">10:00</text><text x="338" y="672">11:00</text>
+    <text x="414" y="672">13:00</text><text x="490" y="672">14:00</text><text x="566" y="672">15:00</text><text x="642" y="672">16:00</text>
+  </g>
+
+  <!-- Right Panel: Live RFID Tag Feed -->
+  <rect x="774" y="266" width="382" height="440" rx="10" fill="#131C26" stroke="#253445"/>
+  <text x="798" y="302" fill="#F1F5F9" font-family="system-ui, sans-serif" font-size="18" font-weight="600">Live MQTT Garment Feed</text>
+  <text x="798" y="324" fill="#64748B" font-family="ui-monospace, monospace" font-size="12">RFID EPC TAGS · ZERO-LATENCY</text>
+
+  <g font-family="ui-monospace, monospace" font-size="12">
+    <rect x="798" y="348" width="334" height="58" rx="6" fill="#0F172A" stroke="#1E293B"/>
+    <text x="814" y="372" fill="#34D399">EPC: E280-6894-0000-501A</text>
+    <text x="814" y="392" fill="#94A3B8">DRYROOM_IN · LINE 04 · WO-8821</text>
+
+    <rect x="798" y="420" width="334" height="58" rx="6" fill="#0F172A" stroke="#1E293B"/>
+    <text x="814" y="444" fill="#60A5FA">EPC: E280-6894-0000-501B</text>
+    <text x="814" y="464" fill="#94A3B8">FINISHING_OK · LINE 11 · WO-8821</text>
+
+    <rect x="798" y="492" width="334" height="58" rx="6" fill="#0F172A" stroke="#1E293B"/>
+    <text x="814" y="516" fill="#FBBF24">EPC: E280-6894-0000-501C</text>
+    <text x="814" y="536" fill="#94A3B8">FOLDING_OUT · CARTON #194</text>
+
+    <rect x="798" y="564" width="334" height="58" rx="6" fill="#0F172A" stroke="#7F1D1D"/>
+    <text x="814" y="588" fill="#F87171">EPC: E280-6894-0000-501D</text>
+    <text x="814" y="608" fill="#94A3B8">REJECT_LOG · STITCHING QC</text>
+
+    <rect x="798" y="642" width="334" height="44" rx="6" fill="#1E293B"/>
+    <text x="965" y="669" text-anchor="middle" fill="#E2E8F0">EXPORT SHIFT REPORT (.XLSX)</text>
+  </g>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <rect width="1200" height="750" fill="#0B2D24"/>
+  <!-- Subtle architectural border & grid -->
+  <rect x="28" y="28" width="1144" height="694" rx="14" fill="none" stroke="#C88A2E" stroke-opacity="0.35" stroke-width="1.5"/>
+  <line x1="28" y1="104" x2="1172" y2="104" stroke="#C88A2E" stroke-opacity="0.22"/>
+
+  <!-- Header -->
+  <circle cx="72" cy="66" r="16" fill="#C88A2E"/>
+  <circle cx="72" cy="66" r="6" fill="#0B2D24"/>
+  <text x="102" y="62" fill="#F8F6F0" font-family="Georgia, serif" font-size="19" font-weight="700">PT. MATRISPAN EXIM PHOENIX CORP</text>
+  <text x="102" y="80" fill="#C88A2E" font-family="ui-monospace, monospace" font-size="11">GLOBAL B2B EXPORT TRADING HOUSE · PORT OF BELAWAN</text>
+  <rect x="964" y="48" width="176" height="36" rx="6" fill="#C88A2E"/>
+  <text x="1052" y="71" text-anchor="middle" fill="#0B2D24" font-family="system-ui, sans-serif" font-size="13" font-weight="700">REQUEST QUOTE (PDF)</text>
+
+  <!-- Left Editorial Hero -->
+  <text x="64" y="182" fill="#C88A2E" font-family="ui-monospace, monospace" font-size="13">INDONESIAN COMMODITIES // SVELTE 5 + NODE.JS</text>
+  <text x="64" y="246" fill="#F8F6F0" font-family="Georgia, serif" font-size="48" font-weight="700">Sourcing Premium</text>
+  <text x="64" y="302" fill="#F8F6F0" font-family="Georgia, serif" font-size="48" font-style="italic">Indonesian Harvest</text>
+  <text x="64" y="358" fill="#F8F6F0" font-family="Georgia, serif" font-size="48" font-weight="700">to Global Ports.</text>
+
+  <text x="64" y="408" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="16">Direct B2B supply chain untuk Rempah Nusantara, Turunan Kelapa,</text>
+  <text x="64" y="432" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="16">Hasil Laut Beku, dan Tekstil Ekspor dengan kalkulasi FOB/CIF.</text>
+
+  <!-- Commodity Matrix Cards -->
+  <g font-family="system-ui, sans-serif">
+    <rect x="64" y="476" width="250" height="206" rx="10" fill="#103A2F" stroke="#C88A2E" stroke-opacity="0.45"/>
+    <text x="86" y="514" fill="#C88A2E" font-family="ui-monospace, monospace" font-size="12">01 · SPICES</text>
+    <text x="86" y="546" fill="#F8F6F0" font-family="Georgia, serif" font-size="22" font-weight="700">Cloves &amp; Nutmeg</text>
+    <text x="86" y="576" fill="#A7F3D0" font-size="13">HS Code 0907 / 0908</text>
+    <text x="86" y="600" fill="#CBD5E1" font-size="13">Moisture &lt;12% · Grade A</text>
+    <rect x="86" y="624" width="136" height="32" rx="6" fill="#0B2D24" stroke="#C88A2E"/>
+    <text x="154" y="644" text-anchor="middle" fill="#F8F6F0" font-family="ui-monospace, monospace" font-size="11">+ ADD TO QUOTE</text>
+
+    <rect x="334" y="476" width="250" height="206" rx="10" fill="#103A2F" stroke="#C88A2E" stroke-opacity="0.45"/>
+    <text x="356" y="514" fill="#C88A2E" font-family="ui-monospace, monospace" font-size="12">02 · COCONUT</text>
+    <text x="356" y="546" fill="#F8F6F0" font-family="Georgia, serif" font-size="22" font-weight="700">Briquette &amp; Copra</text>
+    <text x="356" y="576" fill="#A7F3D0" font-size="13">HS Code 4402 / 0801</text>
+    <text x="356" y="600" fill="#CBD5E1" font-size="13">High Calorific · Low Ash</text>
+    <rect x="356" y="624" width="136" height="32" rx="6" fill="#0B2D24" stroke="#C88A2E"/>
+    <text x="424" y="644" text-anchor="middle" fill="#F8F6F0" font-family="ui-monospace, monospace" font-size="11">+ ADD TO QUOTE</text>
+  </g>
+
+  <!-- Right Panel: Export Proforma Invoice Preview -->
+  <rect x="630" y="146" width="506" height="536" rx="12" fill="#F8F6F0"/>
+  <rect x="630" y="146" width="506" height="72" rx="12" fill="#E9E3D5"/>
+  <text x="662" y="182" fill="#0B2D24" font-family="Georgia, serif" font-size="20" font-weight="700">B2B Proforma Invoice Generator</text>
+  <text x="662" y="203" fill="#64748B" font-family="ui-monospace, monospace" font-size="11">jsPDF + html2canvas · Automated Container Spec</text>
+
+  <g font-family="ui-monospace, monospace" font-size="13" fill="#1E293B">
+    <text x="662" y="258" fill="#64748B">PORT OF LOADING</text>
+    <text x="662" y="280" font-weight="700">IDBLW — Belawan International Port</text>
+    <line x1="662" y1="300" x2="1104" y2="300" stroke="#CBD5E1"/>
+
+    <text x="662" y="334" fill="#64748B">ITEM</text>
+    <text x="930" y="334" fill="#64748B">QTY (MT)</text>
+    <text x="1030" y="334" fill="#64748B">FOB USD</text>
+
+    <text x="662" y="372">Green Cardamom Whole</text>
+    <text x="944" y="372">12.5 MT</text>
+    <text x="1030" y="372">$48,750</text>
+
+    <text x="662" y="408">Black Tiger Shrimp</text>
+    <text x="944" y="408">18.0 MT</text>
+    <text x="1030" y="408">$142,200</text>
+
+    <text x="662" y="444">Viscose Rayon Fabric</text>
+    <text x="944" y="444">24.0 MT</text>
+    <text x="1030" y="444">$64,800</text>
+
+    <line x1="662" y1="474" x2="1104" y2="474" stroke="#0B2D24" stroke-width="1.5"/>
+    <text x="662" y="512" font-size="15" font-weight="700" fill="#0B2D24">TOTAL SHIPMENT VALUE</text>
+    <text x="1008" y="512" font-size="18" font-weight="700" fill="#C88A2E">$255,750</text>
+
+    <rect x="662" y="562" width="442" height="44" rx="8" fill="#0B2D24"/>
+    <text x="883" y="589" text-anchor="middle" fill="#F8F6F0" font-weight="700">DOWNLOAD EXPORT INVOICE (PDF)</text>
+    <rect x="662" y="618" width="442" height="40" rx="8" fill="none" stroke="#0B2D24"/>
+    <text x="883" y="643" text-anchor="middle" fill="#0B2D24">MULTI-REGION LOGISTICS ROUTING</text>
+  </g>
+</svg>

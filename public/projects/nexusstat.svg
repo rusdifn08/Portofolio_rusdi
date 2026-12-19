@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <rect width="1200" height="750" fill="#0B0E11"/>
+  <!-- Window Bar -->
+  <rect x="32" y="28" width="1136" height="48" rx="8" fill="#13171C" stroke="#262D36"/>
+  <text x="58" y="57" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="14" font-weight="700">NEXUSSTAT v2.1 // KERNEL TELEMETRY + WORKSPACE DAG</text>
+  <rect x="964" y="38" width="184" height="28" rx="5" fill="#1E293B" stroke="#334155"/>
+  <text x="1056" y="56" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="11">CMD+K PALETTE</text>
+
+  <!-- Left Pane: Startup DAG & PID Table -->
+  <rect x="32" y="92" width="540" height="390" rx="10" fill="#13171C" stroke="#262D36"/>
+  <text x="56" y="126" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="12">WORKSPACE YAML + STARTUP DAG (TAURI v2 + RUST)</text>
+  <!-- DAG nodes -->
+  <rect x="56" y="154" width="136" height="54" rx="8" fill="#0F172A" stroke="#38BDF8"/>
+  <text x="124" y="185" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="12">postgres:5432</text>
+
+  <line x1="192" y1="181" x2="238" y2="156" stroke="#38BDF8" stroke-width="2"/>
+  <line x1="192" y1="181" x2="238" y2="216" stroke="#38BDF8" stroke-width="2"/>
+
+  <rect x="238" y="126" width="146" height="52" rx="8" fill="#0F172A" stroke="#34D399"/>
+  <text x="311" y="156" text-anchor="middle" fill="#34D399" font-family="ui-monospace, monospace" font-size="12">rust-api :8080</text>
+
+  <rect x="238" y="192" width="146" height="52" rx="8" fill="#0F172A" stroke="#34D399"/>
+  <text x="311" y="222" text-anchor="middle" fill="#34D399" font-family="ui-monospace, monospace" font-size="12">worker-queue</text>
+
+  <line x1="384" y1="152" x2="424" y2="181" stroke="#34D399" stroke-width="2"/>
+  <line x1="384" y1="218" x2="424" y2="181" stroke="#34D399" stroke-width="2"/>
+
+  <rect x="424" y="154" width="124" height="54" rx="8" fill="#0F172A" stroke="#F59E0B"/>
+  <text x="486" y="185" text-anchor="middle" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="12">vite-ui :5173</text>
+
+  <!-- Kernel PID Rows -->
+  <g font-family="ui-monospace, monospace" font-size="12">
+    <text x="56" y="286" fill="#64748B">PID     PROCESS            CPU%    RSS      STATUS</text>
+    <line x1="56" y1="298" x2="548" y2="298" stroke="#262D36"/>
+    <text x="56" y="326" fill="#E2E8F0">18420   rust-api-server    4.2%    64 MB    HEALTHY</text>
+    <text x="56" y="356" fill="#E2E8F0">19104   vite-dev-bundlr    1.8%    142 MB   WATCHING</text>
+    <text x="56" y="386" fill="#E2E8F0">14012   postgres-wal       0.9%    98 MB    READY</text>
+    <text x="56" y="416" fill="#F87171">21098   worker-ffmpeg      42.1%   512 MB   ALERT &gt;40%</text>
+    <text x="56" y="446" fill="#94A3B8">09411   nexusstat-dvr      0.4%    18 MB    REC 500ms</text>
+  </g>
+
+  <!-- Right Pane: GPU Treemap & 3D Topography -->
+  <rect x="590" y="92" width="578" height="390" rx="10" fill="#13171C" stroke="#262D36"/>
+  <text x="616" y="126" fill="#A78BFA" font-family="ui-monospace, monospace" font-size="12">D3 TREEMAP + THREE.JS MEMORY TOPOGRAPHY</text>
+  <rect x="616" y="148" width="320" height="200" rx="6" fill="#1E3A8A" stroke="#3B82F6"/>
+  <text x="636" y="180" fill="#DBEAFE" font-family="ui-monospace, monospace" font-size="14">HEAP ALLOCATION 512MB</text>
+  <rect x="948" y="148" width="194" height="114" rx="6" fill="#065F46" stroke="#10B981"/>
+  <text x="964" y="178" fill="#D1FAE5" font-family="ui-monospace, monospace" font-size="12">SQLITE WAL 4H</text>
+  <rect x="948" y="274" width="194" height="74" rx="6" fill="#7C2D12" stroke="#F97316"/>
+  <text x="964" y="304" fill="#FFEDD5" font-family="ui-monospace, monospace" font-size="12">NET PARTICLES</text>
+  <!-- DVR Scrubbing Bar -->
+  <rect x="616" y="370" width="526" height="86" rx="8" fill="#0B0E11" stroke="#262D36"/>
+  <text x="636" y="398" fill="#34D399" font-family="ui-monospace, monospace" font-size="12">PERFORMANCE DVR // 4-HOUR TIME-TRAVEL RING BUFFER (500ms)</text>
+  <line x1="636" y1="428" x2="1122" y2="428" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+  <line x1="636" y1="428" x2="964" y2="428" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="964" cy="428" r="9" fill="#F8FAFC"/>
+
+  <!-- Bottom Pane: Unified Terminal -->
+  <rect x="32" y="500" width="1136" height="218" rx="10" fill="#090B0E" stroke="#262D36"/>
+  <text x="56" y="532" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">UNIFIED TERMINAL (XTERM.JS · REGEX FILTER · SECRET REDACT · VS CODE JUMP)</text>
+  <g font-family="ui-monospace, monospace" font-size="13">
+    <text x="56" y="570" fill="#34D399">[rust-api]  listening on 127.0.0.1:8080 (zero-interference mode)</text>
+    <text x="56" y="600" fill="#38BDF8">[env-vault] injected 12 masked variables (API_KEY=***REDACTED***)</text>
+    <text x="56" y="630" fill="#FBBF24">[alert-eng] CPU spike detected on PID 21098 -&gt; OS Notification dispatched</text>
+    <text x="56" y="660" fill="#CBD5E1">[dvr-wal]   checkpoint committed · 28,800 telemetry frames indexed</text>
+  </g>
+</svg>

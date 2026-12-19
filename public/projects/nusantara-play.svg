@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="np-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0E1B24"/>
+      <stop offset="60%" stop-color="#193341"/>
+      <stop offset="100%" stop-color="#0D161A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#np-sky)"/>
+
+  <!-- Top HUD -->
+  <rect x="44" y="38" width="1112" height="58" rx="10" fill="#0A1217" fill-opacity="0.88" stroke="#2D4A58"/>
+  <text x="72" y="73" fill="#F3F0E8" font-family="system-ui, sans-serif" font-size="20" font-weight="700">NUSANTARA PLAY // MULTIPLAYER 3D HUB</text>
+  <rect x="786" y="51" width="166" height="32" rx="6" fill="#2F7D63" fill-opacity="0.25" stroke="#4BA384"/>
+  <text x="869" y="72" text-anchor="middle" fill="#4BA384" font-family="ui-monospace, monospace" font-size="12">RUST AXUM · 20 HZ</text>
+  <rect x="964" y="51" width="168" height="32" rx="6" fill="#E86A42" fill-opacity="0.2" stroke="#E86A42"/>
+  <text x="1048" y="72" text-anchor="middle" fill="#E86A42" font-family="ui-monospace, monospace" font-size="12">LOBBY 84 / 100</text>
+
+  <!-- 3D Stylized Archipelago Stage -->
+  <rect x="44" y="118" width="736" height="588" rx="14" fill="#10212B" stroke="#2D4A58"/>
+  <!-- Stylized island silhouette & grid -->
+  <ellipse cx="412" cy="492" rx="280" ry="96" fill="#1D4D42" stroke="#4BA384" stroke-width="2"/>
+  <ellipse cx="412" cy="472" rx="210" ry="64" fill="#276354"/>
+  <!-- Stylized Pendopo Pavilion -->
+  <polygon points="412,268 272,360 552,360" fill="#D94E28" stroke="#F3F0E8" stroke-width="2"/>
+  <polygon points="412,232 332,290 492,290" fill="#E86A42" stroke="#F3F0E8" stroke-width="2"/>
+  <rect x="330" y="360" width="164" height="86" fill="#2A1E17" stroke="#E5E0D5" stroke-width="1.5"/>
+  <!-- Player avatars -->
+  <circle cx="246" cy="466" r="16" fill="#FBBF24" stroke="#0A1217" stroke-width="2"/>
+  <text x="246" y="502" text-anchor="middle" fill="#F3F0E8" font-family="ui-monospace, monospace" font-size="11">Raka_ID</text>
+  <circle cx="566" cy="482" r="16" fill="#38BDF8" stroke="#0A1217" stroke-width="2"/>
+  <text x="566" y="518" text-anchor="middle" fill="#F3F0E8" font-family="ui-monospace, monospace" font-size="11">Sinta_08</text>
+  <circle cx="412" cy="512" r="18" fill="#E86A42" stroke="#F3F0E8" stroke-width="2"/>
+  <text x="412" y="550" text-anchor="middle" fill="#F3F0E8" font-family="ui-monospace, monospace" font-size="12" font-weight="700">Host · Rusdi</text>
+
+  <text x="74" y="162" fill="#4BA384" font-family="ui-monospace, monospace" font-size="12">GODOT ENGINE 4 · VULKAN + OPENGL3 COMPATIBILITY</text>
+  <text x="74" y="672" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">Client-Side Prediction · Entity Interpolation · WebSocketPeer</text>
+
+  <!-- Right Panel: Server Architecture -->
+  <rect x="802" y="118" width="354" height="588" rx="14" fill="#0A1217" stroke="#2D4A58"/>
+  <text x="830" y="162" fill="#E86A42" font-family="ui-monospace, monospace" font-size="13">AUTHORITATIVE SERVER</text>
+  <text x="830" y="198" fill="#F3F0E8" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Rust + Tokio Stack</text>
+
+  <g font-family="ui-monospace, monospace" font-size="12">
+    <rect x="830" y="226" width="298" height="84" rx="8" fill="#13222B" stroke="#2D4A58"/>
+    <text x="848" y="258" fill="#4BA384">WORLD TICK: 50ms (20 Hz)</text>
+    <text x="848" y="284" fill="#CBD5E1">Arc&lt;RwLock&lt;WorldState&gt;&gt;</text>
+
+    <rect x="830" y="328" width="298" height="84" rx="8" fill="#13222B" stroke="#2D4A58"/>
+    <text x="848" y="360" fill="#38BDF8">INSTANCE MINIGAMES</text>
+    <text x="848" y="386" fill="#CBD5E1">2–16 Players · Matchmaking</text>
+
+    <rect x="830" y="430" width="298" height="84" rx="8" fill="#13222B" stroke="#2D4A58"/>
+    <text x="848" y="462" fill="#FBBF24">PERSISTENCE &amp; CACHE</text>
+    <text x="848" y="488" fill="#CBD5E1">PostgreSQL (SQLx) + Redis JWT</text>
+
+    <rect x="830" y="532" width="298" height="142" rx="8" fill="#13222B" stroke="#2D4A58"/>
+    <text x="848" y="564" fill="#E86A42">MINIGAME ROTATION</text>
+    <text x="848" y="594" fill="#F3F0E8">01 · Balap Karung Arena</text>
+    <text x="848" y="620" fill="#F3F0E8">02 · Panjat Pinang Co-op</text>
+    <text x="848" y="646" fill="#F3F0E8">03 · Gobak Sodor Tactical</text>
+  </g>
+</svg>

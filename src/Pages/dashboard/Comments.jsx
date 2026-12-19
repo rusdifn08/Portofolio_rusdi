@@ -124,18 +124,18 @@ export default function Comments() {
             <button
               key={tab.value}
               onClick={() => setFilter(tab.value)}
-              className={`flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm transition-all duration-200 ${
+              className={`flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm transition-colors duration-200 ${
                 filter === tab.value
-                  ? "bg-gradient-to-r from-indigo-500/25 to-purple-500/20 border border-indigo-500/35 text-white font-medium"
-                  : "text-gray-500 hover:text-gray-300"
+                  ? "bg-[#181B26] border border-amber-400/40 text-white font-medium"
+                  : "text-gray-400 hover:text-gray-200 border border-transparent"
               }`}
             >
               {tab.label}
               <span
                 className={`px-1.5 py-0.5 rounded-full text-xs ${
                   filter === tab.value
-                    ? "bg-indigo-500/25 text-indigo-300"
-                    : "bg-white/8 text-gray-500"
+                    ? "bg-[#F59E0B]/20 text-[#F59E0B]"
+                    : "bg-white/10 text-gray-400"
                 }`}
               >
                 {tab.count}
@@ -229,7 +229,7 @@ export default function Comments() {
               >
                 <div className="flex items-start gap-3 sm:gap-4">
                   {/* Avatar */}
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-indigo-500/20 to-purple-500/20 border border-white/10 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#181B26] border border-white/10 flex items-center justify-center shrink-0">
                     <img
                       src={comment.profile_image || "/default-avatar.jpg"}
                       alt="Avatar"

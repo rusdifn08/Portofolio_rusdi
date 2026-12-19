@@ -1,87 +1,76 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ExternalLink, ArrowRight } from "lucide-react";
-import { toSlug } from "../utils/slug";
+import { ArrowRight, Play } from "lucide-react";
+import ProjectImageCarousel from "./ProjectImageCarousel";
 
-const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
-  const handleLiveDemo = (e) => {
-    if (!ProjectLink) {
-      console.log("ProjectLink kosong");
-      e.preventDefault();
-      alert("Live demo link is not available");
-    }
-  };
-
-  const handleDetails = (e) => {
-    if (!id) {
-      console.log("ID kosong");
-      e.preventDefault();
-      alert("Project details are not available");
-    }
-  };
+const CardProject = ({
+  Img,
+  Images,
+  Index = 0,
+  Title,
+  Description,
+  Badge,
+  Slug,
+  DemoUrl,
+}) => {
+  const slideImages =
+    Array.isArray(Images) && Images.length > 0
+      ? Images
+      : [{ src: Img, label: Title }];
 
   return (
-    <div className="group relative w-full">
-      <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-slate-900/90 to-slate-800/90 backdrop-blur-lg border border-white/10 shadow-2xl transition-all duration-300 hover:shadow-purple-500/20">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-pink-500/10 opacity-50 group-hover:opacity-70 transition-opacity duration-300"></div>
+    <article className="group relative w-full h-full rounded-2xl bg-[#11131B] border border-white/10 hover:border-amber-400/45 transition-colors duration-150 overflow-hidden flex flex-col">
+      <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+        <div>
+          <ProjectImageCarousel
+            images={slideImages}
+            title={Title}
+            to={DemoUrl || `/project/${Slug}`}
+            staggerIndex={Index}
+            aspectClass="aspect-[16/9]"
+          />
 
-        <div className="relative p-5 z-10">
-          <div className="relative overflow-hidden rounded-lg">
-            <img
-              src={Img}
-              alt={Title}
-              className="w-full h-full object-cover aspect-[16/8] transform group-hover:scale-105 transition-transform duration-500"
-            />
-          </div>
-
-          <div className="mt-4 space-y-3">
-            <h3 className="text-xl font-semibold bg-gradient-to-r from-blue-200 via-purple-200 to-pink-200 bg-clip-text text-transparent">
-              {Title}
+          <div className="mt-4 space-y-2">
+            <h3 className="font-display text-xl font-medium text-[#F4F4F6] group-hover:text-[#F59E0B] transition-colors">
+              <Link to={`/project/${Slug}`}>{Title}</Link>
             </h3>
 
-            <p className="text-gray-300/80 text-sm leading-relaxed line-clamp-2">
+            <p className="text-[#B4B9C7] text-sm leading-relaxed line-clamp-2">
               {Description}
             </p>
-
-            <div className="pt-4 flex items-center justify-between">
-              {ProjectLink ? (
-                <a
-                  href={ProjectLink || "#"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={handleLiveDemo}
-                  className="inline-flex items-center space-x-2 text-blue-400 hover:text-blue-300 transition-colors duration-200"
-                >
-                  <span className="text-sm font-medium">Live Demo</span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-              ) : (
-                <span className="text-gray-500 text-sm">
-                  Demo Not Available
-                </span>
-              )}
-
-              {id ? (
-                <Link
-                  to={`/project/${toSlug(Title)}`}
-                  onClick={handleDetails}
-                  className="inline-flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-white/90 transition-all duration-200 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-purple-500/50"
-                >
-                  <span className="text-sm font-medium">Details</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              ) : (
-                <span className="text-gray-500 text-sm">
-                  Details Not Available
-                </span>
-              )}
-            </div>
           </div>
+        </div>
 
-          <div className="absolute inset-0 border border-white/0 group-hover:border-purple-500/50 rounded-xl transition-colors duration-300 -z-50"></div>
+        <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+          <span className="text-[#10B981] font-mono text-xs font-medium truncate">
+            {Badge}
+          </span>
+
+          <div className="flex items-center gap-2 shrink-0">
+            {DemoUrl && (
+              <Link
+                to={DemoUrl}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-[#090A0F] font-semibold text-xs transition-[background-color,transform] duration-150 active:scale-[0.98]"
+              >
+                <Play className="w-3.5 h-3.5 fill-current" strokeWidth={1.5} />
+                <span>Live Demo</span>
+              </Link>
+            )}
+
+            <Link
+              to={`/project/${Slug}`}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#181B26] border border-white/10 hover:border-amber-400/45 text-[#F4F4F6] transition-[border-color,color,transform] duration-150 active:scale-[0.98]"
+            >
+              <span className="text-sm font-medium">Details</span>
+              <ArrowRight
+                className="w-4 h-4 text-[#B4B9C7] group-hover:text-[#F59E0B] transition-colors"
+                strokeWidth={1.5}
+              />
+            </Link>
+          </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 

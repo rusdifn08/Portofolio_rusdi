@@ -1,385 +1,392 @@
-import React, { useEffect, useState, useCallback } from "react";
-
-import { supabase } from "../supabase"; 
-
-import PropTypes from "prop-types";
-import SwipeableViews from "react-swipeable-views";
-import { useTheme } from "@mui/material/styles";
-import AppBar from "@mui/material/AppBar";
-import Tabs from "@mui/material/Tabs";
-import Tab from "@mui/material/Tab";
-import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
-import CardProject from "../components/CardProject";
-import TechStackIcon from "../components/TechStackIcon";
+import React, { useEffect, useState, useMemo } from "react";
+import { Link } from "react-router-dom";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import Certificate from "../components/Certificate";
-import { Code, Award, Boxes } from "lucide-react";
-
+import {
+  Code,
+  Award,
+  Boxes,
+  ArrowRight,
+  Layers,
+  Globe,
+  Smartphone,
+  Monitor,
+  Play,
+} from "lucide-react";
+import CardProject from "../components/CardProject";
+import TechStackIcon from "../components/TechStackIcon";
+import { projects as localProjects } from "../data/projects";
 
 const ToggleButton = ({ onClick, isShowingMore }) => (
   <button
+    type="button"
     onClick={onClick}
-    className="
-      px-3 py-1.5
-      text-slate-300 
-      hover:text-white 
-      text-sm 
-      font-medium 
-      transition-all 
-      duration-300 
-      ease-in-out
-      flex 
-      items-center 
-      gap-2
-      bg-white/5 
-      hover:bg-white/10
-      rounded-md
-      border 
-      border-white/10
-      hover:border-white/20
-      backdrop-blur-sm
-      group
-      relative
-      overflow-hidden
-    "
+    className="px-4 py-2 text-[#F4F4F6] text-sm font-medium transition-colors flex items-center gap-2 bg-[#11131B] hover:bg-[#181B26] rounded-lg border border-white/15 hover:border-amber-400/50 group"
   >
-    <span className="relative z-10 flex items-center gap-2">
-      {isShowingMore ? "See Less" : "See More"}
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className={`
-          transition-transform 
-          duration-300 
-          ${isShowingMore ? "group-hover:-translate-y-0.5" : "group-hover:translate-y-0.5"}
-        `}
-      >
-        <polyline points={isShowingMore ? "18 15 12 9 6 15" : "6 9 12 15 18 9"}></polyline>
-      </svg>
-    </span>
-    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-purple-500/50 transition-all duration-300 group-hover:w-full"></span>
+    <span>{isShowingMore ? "See Less" : "See More"}</span>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`text-[#F59E0B] transition-transform duration-300 ${
+        isShowingMore ? "rotate-180" : ""
+      }`}
+    >
+      <polyline points="6 9 12 15 18 9" />
+    </svg>
   </button>
 );
 
-
-function TabPanel({ children, value, index, ...other }) {
-  return (
-    <div
-      role="tabpanel"
-      hidden={value !== index}
-      id={`full-width-tabpanel-${index}`}
-      aria-labelledby={`full-width-tab-${index}`}
-      {...other}
-    >
-      {value === index && (
-        <Box sx={{ p: { xs: 1, sm: 3 } }}>
-          <Typography component="div">{children}</Typography>
-        </Box>
-      )}
-    </div>
-  );
-}
-
-TabPanel.propTypes = {
-  children: PropTypes.node,
-  index: PropTypes.number.isRequired,
-  value: PropTypes.number.isRequired,
-};
-
-function a11yProps(index) {
-  return {
-    id: `full-width-tab-${index}`,
-    "aria-controls": `full-width-tabpanel-${index}`,
-  };
-}
-
-// techStacks tetap sama
-const techStacks = [
-  { icon: "html.svg", language: "HTML" },
-  { icon: "css.svg", language: "CSS" },
+const TECH_STACKS = [
+  { icon: "reactjs.svg", language: "React" },
+  { icon: "tech/nextjs.svg", language: "Next.js" },
+  { icon: "tech/svelte.svg", language: "Svelte" },
+  { icon: "tech/astro.svg", language: "Astro" },
+  { icon: "tech/typescript.svg", language: "TypeScript" },
   { icon: "javascript.svg", language: "JavaScript" },
   { icon: "tailwind.svg", language: "Tailwind CSS" },
-  { icon: "reactjs.svg", language: "ReactJS" },
   { icon: "vite.svg", language: "Vite" },
-  { icon: "nodejs.svg", language: "Node JS" },
-  { icon: "bootstrap.svg", language: "Bootstrap" },
+  { icon: "nodejs.svg", language: "Node.js" },
+  { icon: "tech/rust.svg", language: "Rust" },
+  { icon: "tech/tauri.svg", language: "Tauri" },
+  { icon: "tech/flutter.svg", language: "Flutter" },
+  { icon: "tech/dart.svg", language: "Dart" },
+  { icon: "tech/threejs.svg", language: "Three.js" },
+  { icon: "tech/webgl.svg", language: "WebGL" },
+  { icon: "tech/godot.svg", language: "Godot Engine" },
+  { icon: "tech/postgresql.svg", language: "PostgreSQL" },
+  { icon: "tech/sqlite.svg", language: "SQLite" },
+  { icon: "tech/mysql.svg", language: "MySQL" },
+  { icon: "tech/mqtt.svg", language: "MQTT" },
+  { icon: "tech/websocket.svg", language: "WebSocket" },
   { icon: "firebase.svg", language: "Firebase" },
+  { icon: "tech/supabase.svg", language: "Supabase" },
+  { icon: "tech/cloudflare.svg", language: "Cloudflare" },
+  { icon: "tech/python.svg", language: "Python" },
   { icon: "MUI.svg", language: "Material UI" },
+  { icon: "html.svg", language: "HTML5" },
+  { icon: "css.svg", language: "CSS3" },
   { icon: "vercel.svg", language: "Vercel" },
-  { icon: "SweetAlert.svg", language: "SweetAlert2" },
+  { icon: "tech/ai-vision.svg", language: "Edge AI Vision" },
 ];
 
-export default function FullWidthTabs() {
-  const theme = useTheme();
-  const [value, setValue] = useState(0);
-  const [projects, setProjects] = useState([]);
-  const [certificates, setCertificates] = useState([]);
+const CLIENT_SYSTEMS = [
+  {
+    id: "gistex",
+    client: "PT Gistex Garment Indonesia",
+    logo: "/clients/gistex-logo.png",
+    role: "Enterprise Manufacturing · RFID & IoT",
+    systemTitle: "Gistex Monitoring System",
+    slug: "gistex-rfid-monitoring",
+    demoUrl: "/demo/gistex-rfid",
+    summary:
+      "Sistem pemantauan lini produksi garmen multi-cabang (CLN, MJL, MJL2) berbasis streaming tag RFID, MQTT, WebSocket, dan ekspor laporan shift otomatis.",
+    stack: ["React 19", "MQTT", "MySQL2"],
+  },
+  {
+    id: "matrispan",
+    client: "PT Matrispan Exim Phoenix Corp",
+    logo: "/clients/matrispan-logo.png",
+    role: "Global B2B Export · Trading House",
+    systemTitle: "B2B Export Portal & RFQ Generator",
+    slug: "matrispan-mepc-export-portal",
+    demoUrl: null,
+    summary:
+      "Portal ekspor B2B komoditas unggulan Indonesia dengan katalog spesifikasi HS Code, keranjang RFQ, dan generator proforma invoice PDF otomatis.",
+    stack: ["Svelte 5", "TypeScript", "jsPDF"],
+  },
+  {
+    id: "supernova",
+    client: "Supernova Labs Studio",
+    logo: "/clients/supernova-logo.png",
+    role: "Product Studio · Multiplatform Systems",
+    systemTitle: "Supernova Ecosystem & B2B Portal",
+    slug: "supernova-labs-landing",
+    demoUrl: null,
+    summary:
+      "Studio rekayasa produk lintas Web, Desktop Rust/Tauri, Mobile Flutter, AI Computer Vision, dan ERP offline-first (NovaDesk, Supernova POS, Coffee Labs, Developer Labs).",
+    stack: ["Rust / Tauri", "Flutter", "Astro"],
+  },
+];
+
+const PLATFORM_OPTIONS = [
+  { id: "All", label: "All", icon: Layers },
+  { id: "Web", label: "Web", icon: Globe },
+  { id: "Mobile", label: "Mobile", icon: Smartphone },
+  { id: "Desktop", label: "Desktop & Games", icon: Monitor },
+];
+
+export default function Portofolio() {
+  const [activeTab, setActiveTab] = useState(0);
+  const [selectedPlatform, setSelectedPlatform] = useState("All");
   const [showAllProjects, setShowAllProjects] = useState(false);
-  const [showAllCertificates, setShowAllCertificates] = useState(false);
-  const isMobile = window.innerWidth < 768;
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== "undefined" ? window.innerWidth < 768 : false
+  );
+
+  useEffect(() => {
+    AOS.init({ once: true });
+
+    const onResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  useEffect(() => {
+    AOS.refreshHard();
+  }, [activeTab, selectedPlatform, showAllProjects]);
+
+  const platformCounts = useMemo(
+    () => ({
+      All: localProjects.length,
+      Web: localProjects.filter((p) => p.platform === "Web").length,
+      Mobile: localProjects.filter((p) => p.platform === "Mobile").length,
+      Desktop: localProjects.filter((p) => p.platform === "Desktop").length,
+    }),
+    []
+  );
+
+  const filteredProjects = useMemo(
+    () =>
+      selectedPlatform === "All"
+        ? localProjects
+        : localProjects.filter((p) => p.platform === selectedPlatform),
+    [selectedPlatform]
+  );
+
   const initialItems = isMobile ? 4 : 6;
+  const displayedProjects =
+    selectedPlatform !== "All" || showAllProjects
+      ? filteredProjects
+      : filteredProjects.slice(0, initialItems);
 
-  useEffect(() => {
-    AOS.init({
-      once: false,
-    });
-  }, []);
+  const tabs = [
+    { id: 0, label: `Projects (${localProjects.length})`, icon: Code },
+    { id: 1, label: `Client & Systems (${CLIENT_SYSTEMS.length})`, icon: Award },
+    { id: 2, label: "Tech Stack", icon: Boxes },
+  ];
 
-
-  const fetchData = useCallback(async () => {
-    try {
-      // Mengambil data dari Supabase secara paralel
-      const [projectsResponse, certificatesResponse] = await Promise.all([
-        supabase.from("projects").select("*").order('id', { ascending: false }),
-        supabase.from("certificates").select("*").order('id', { ascending: false }), 
-      ]);
-
-      // Error handling untuk setiap request
-      if (projectsResponse.error) throw projectsResponse.error;
-      if (certificatesResponse.error) throw certificatesResponse.error;
-
-      // Supabase mengembalikan data dalam properti 'data'
-      const projectData = projectsResponse.data || [];
-      const certificateData = certificatesResponse.data || [];
-
-      setProjects(projectData);
-      setCertificates(certificateData);
-
-      // Store in localStorage (fungsionalitas ini tetap dipertahankan)
-      localStorage.setItem("projects", JSON.stringify(projectData));
-      localStorage.setItem("certificates", JSON.stringify(certificateData));
-      
-      // Dispatch custom event to notify other components (like About)
-      window.dispatchEvent(new Event("portfolioDataUpdated"));
-    } catch (error) {
-      console.error("Error fetching data from Supabase:", error.message);
-    }
-  }, []);
-
-
-
-  useEffect(() => {
-    // Coba ambil dari localStorage dulu untuk laod lebih cepat
-    const cachedProjects = localStorage.getItem('projects');
-    const cachedCertificates = localStorage.getItem('certificates');
-
-    if (cachedProjects && cachedCertificates) {
-        setProjects(JSON.parse(cachedProjects));
-        setCertificates(JSON.parse(cachedCertificates));
-    }
-    
-    fetchData(); // Tetap panggil fetchData untuk sinkronisasi data terbaru
-  }, [fetchData]);
-
-  const handleChange = (event, newValue) => {
-    setValue(newValue);
-  };
-
-  const toggleShowMore = useCallback((type) => {
-    if (type === 'projects') {
-      setShowAllProjects(prev => !prev);
-    } else {
-      setShowAllCertificates(prev => !prev);
-    }
-  }, []);
-
-  const displayedProjects = showAllProjects ? projects : projects.slice(0, initialItems);
-  const displayedCertificates = showAllCertificates ? certificates : certificates.slice(0, initialItems);
-
-  // Sisa dari komponen (return statement) tidak ada perubahan
   return (
-    <div className="md:px-[10%] px-[5%] w-full sm:mt-0 mt-[3rem] bg-[#030014] overflow-hidden" id="Portofolio">
-      {/* Header section - unchanged */}
-      <div className="text-center pb-10" data-aos="fade-up" data-aos-duration="1000">
-        <h2 className="inline-block text-3xl md:text-5xl font-bold text-center mx-auto text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]">
-          <span style={{
-            color: '#6366f1',
-            backgroundImage: 'linear-gradient(45deg, #6366f1 10%, #a855f7 93%)',
-            WebkitBackgroundClip: 'text',
-            backgroundClip: 'text',
-            WebkitTextFillColor: 'transparent'
-          }}>
-            Portfolio Showcase
-          </span>
+    <div
+      className="px-5 sm:px-8 lg:px-16 xl:px-24 w-full py-16 lg:py-24 bg-transparent overflow-hidden scroll-mt-20"
+      id="Portofolio"
+    >
+      {/* Header section */}
+      <div
+        className="text-center pb-10"
+        data-aos="fade-up"
+        data-aos-duration="500"
+      >
+        <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.02em] text-[#F4F4F6]">
+          Portfolio Showcase
         </h2>
-        <p className="text-slate-400 max-w-2xl mx-auto text-sm md:text-base mt-2">
-          Explore my journey through projects, certifications, and technical expertise. 
-          Each section represents a milestone in my continuous learning path.
+        <p className="text-[#B4B9C7] max-w-2xl mx-auto text-sm sm:text-base mt-3">
+          12 karya sistem produksi lintas desktop Rust/Tauri, mobile Flutter,
+          solusi klien enterprise, dan proyek 3D WebGL
         </p>
       </div>
 
-      <Box sx={{ width: "100%" }}>
-        {/* AppBar and Tabs section - unchanged */}
-        <AppBar
-          position="static"
-          elevation={0}
-          sx={{
-            bgcolor: "transparent",
-            border: "1px solid rgba(255, 255, 255, 0.1)",
-            borderRadius: "20px",
-            position: "relative",
-            overflow: "hidden",
-            "&::before": {
-              content: '""',
-              position: "absolute",
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              background: "linear-gradient(180deg, rgba(139, 92, 246, 0.03) 0%, rgba(59, 130, 246, 0.03) 100%)",
-              backdropFilter: "blur(10px)",
-              zIndex: 0,
-            },
-          }}
-          className="md:px-4"
+      {/* 3-Tab Switcher */}
+      <div className="w-full">
+        <div
+          className="border-b border-white/10 mb-8"
+          role="tablist"
+          aria-label="Portfolio tabs"
         >
-          {/* Tabs remain unchanged */}
-          <Tabs
-            value={value}
-            onChange={handleChange}
-            textColor="secondary"
-            indicatorColor="secondary"
-            variant="fullWidth"
-            sx={{
-              minHeight: "70px",
-              "& .MuiTab-root": {
-                fontSize: { xs: "0.9rem", md: "1rem" },
-                fontWeight: "600",
-                color: "#94a3b8",
-                textTransform: "none",
-                transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
-                padding: "20px 0",
-                zIndex: 1,
-                margin: "8px",
-                borderRadius: "12px",
-                "&:hover": {
-                  color: "#ffffff",
-                  backgroundColor: "rgba(139, 92, 246, 0.1)",
-                  transform: "translateY(-2px)",
-                  "& .lucide": {
-                    transform: "scale(1.1) rotate(5deg)",
-                  },
-                },
-                "&.Mui-selected": {
-                  color: "#fff",
-                  background: "linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.2))",
-                  boxShadow: "0 4px 15px -3px rgba(139, 92, 246, 0.2)",
-                  "& .lucide": {
-                    color: "#a78bfa",
-                  },
-                },
-              },
-              "& .MuiTabs-indicator": {
-                height: 0,
-              },
-              "& .MuiTabs-flexContainer": {
-                gap: "8px",
-              },
-            }}
-          >
-            <Tab
-              icon={<Code className="mb-2 w-5 h-5 transition-all duration-300" />}
-              label="Projects"
-              {...a11yProps(0)}
-            />
-            <Tab
-              icon={<Award className="mb-2 w-5 h-5 transition-all duration-300" />}
-              label="Certificates"
-              {...a11yProps(1)}
-            />
-            <Tab
-              icon={<Boxes className="mb-2 w-5 h-5 transition-all duration-300" />}
-              label="Tech Stack"
-              {...a11yProps(2)}
-            />
-          </Tabs>
-        </AppBar>
+          <div className="grid grid-cols-3 gap-2">
+            {tabs.map((tab) => {
+              const Icon = tab.icon;
+              const isSelected = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`flex flex-col items-center justify-center py-4 px-2 text-xs sm:text-sm font-medium transition-colors border-b-2 ${
+                    isSelected
+                      ? "border-[#F59E0B] text-[#F4F4F6]"
+                      : "border-transparent text-[#B4B9C7] hover:text-[#F4F4F6]"
+                  }`}
+                >
+                  <Icon
+                    className={`mb-1.5 w-[18px] h-[18px] ${
+                      isSelected ? "text-[#F59E0B]" : ""
+                    }`}
+                    strokeWidth={1.5}
+                  />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-        <SwipeableViews
-          axis={theme.direction === "rtl" ? "x-reverse" : "x"}
-          index={value}
-          onChangeIndex={setValue}
-        >
-          <TabPanel value={value} index={0} dir={theme.direction}>
-            <div className="container mx-auto flex justify-center items-center overflow-hidden">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 2xl:grid-cols-3 gap-5">
-                {displayedProjects.map((project, index) => (
-                  <div
-                    key={project.id || index}
-                    data-aos={index % 3 === 0 ? "fade-up-right" : index % 3 === 1 ? "fade-up" : "fade-up-left"}
-                    data-aos-duration={index % 3 === 0 ? "1000" : index % 3 === 1 ? "1200" : "1000"}
+        {/* Tab 0: All 12 Projects with Platform Filter */}
+        {activeTab === 0 && (
+          <div className="py-2">
+            {/* Platform Filter Bar (All / Web / Mobile / Desktop & Games) */}
+            <div
+              className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-8"
+              role="group"
+              aria-label="Filter projects by platform"
+            >
+              {PLATFORM_OPTIONS.map((opt) => {
+                const Icon = opt.icon;
+                const active = selectedPlatform === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setSelectedPlatform(opt.id)}
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98] cursor-pointer ${
+                      active
+                        ? "bg-[#F59E0B] border-[#F59E0B] text-[#090A0F] font-semibold"
+                        : "bg-[#11131B] border-white/10 text-[#B4B9C7] hover:text-[#F4F4F6] hover:border-amber-400/45"
+                    }`}
                   >
-                    <CardProject
-                      Img={project.Img}
-                      Title={project.Title}
-                      Description={project.Description}
-                      Link={project.Link}
-                      id={project.id}
-                    />
-                  </div>
-                ))}
-              </div>
+                    <Icon className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+                    <span>{opt.label}</span>
+                    <span
+                      className={`font-mono text-xs tabular-nums ${
+                        active ? "text-[#090A0F]/80" : "text-[#8E95A8]"
+                      }`}
+                    >
+                      {platformCounts[opt.id]}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
-            {projects.length > initialItems && (
-              <div className="mt-6 w-full flex justify-start">
+
+            <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-5 w-full">
+              {displayedProjects.map((project, index) => (
+                <div
+                  key={project.id}
+                  data-aos="fade-up"
+                  data-aos-duration="700"
+                  data-aos-delay={Math.min(index * 40, 240)}
+                >
+                  <CardProject
+                    Img={project.image}
+                    Images={project.images}
+                    Index={index}
+                    Title={project.title}
+                    Description={project.summary}
+                    Badge={`${project.platform} · ${
+                      project.client && project.client !== "Supernova Labs Studio"
+                        ? project.client
+                        : project.projectType
+                    }`}
+                    Slug={project.slug}
+                    DemoUrl={project.demoUrl}
+                  />
+                </div>
+              ))}
+            </div>
+
+            {selectedPlatform === "All" && filteredProjects.length > initialItems && (
+              <div className="mt-8 w-full flex justify-start">
                 <ToggleButton
-                  onClick={() => toggleShowMore('projects')}
+                  onClick={() => setShowAllProjects((prev) => !prev)}
                   isShowingMore={showAllProjects}
                 />
               </div>
             )}
-          </TabPanel>
+          </div>
+        )}
 
-          <TabPanel value={value} index={1} dir={theme.direction}>
-            <div className="container mx-auto flex justify-center items-center overflow-hidden">
-              <div className="grid grid-cols-1 md:grid-cols-3 md:gap-5 gap-4">
-                {displayedCertificates.map((certificate, index) => (
-                  <div
-                    key={certificate.id || index}
-                    data-aos={index % 3 === 0 ? "fade-up-right" : index % 3 === 1 ? "fade-up" : "fade-up-left"}
-                    data-aos-duration={index % 3 === 0 ? "1000" : index % 3 === 1 ? "1200" : "1000"}
-                  >
-                    <Certificate ImgSertif={certificate.Img} />
+        {/* Tab 1: Client & Enterprise Systems (3 Official Clients) */}
+        {activeTab === 1 && (
+          <div className="py-2">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {CLIENT_SYSTEMS.map((item) => (
+                <article
+                  key={item.id}
+                  className="group rounded-2xl bg-[#11131B] border border-white/10 p-6 hover:border-amber-400/45 transition-colors duration-150 flex flex-col justify-between gap-5"
+                >
+                  <div className="space-y-4">
+                    {/* Unified Dark Logo Stage — crisp contrast in both Dark & Light Mode */}
+                    <div className="preserve-dark bg-[#0F131C] rounded-xl h-32 px-6 flex items-center justify-center border border-white/10">
+                      <img
+                        src={item.logo}
+                        alt={`Logo ${item.client}`}
+                        loading="lazy"
+                        className="max-h-20 max-w-[210px] w-auto object-contain select-none"
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <p className="text-xs font-mono text-[#10B981] font-medium">
+                        {item.role}
+                      </p>
+                      <h3 className="font-display text-xl font-medium text-[#F4F4F6] group-hover:text-[#F59E0B] transition-colors">
+                        <Link to={`/project/${item.slug}`}>{item.client}</Link>
+                      </h3>
+                      <p className="text-xs font-mono text-[#8E95A8]">
+                        {item.systemTitle}
+                      </p>
+                      <p className="text-sm text-[#B4B9C7] leading-relaxed pt-1">
+                        {item.summary}
+                      </p>
+                    </div>
                   </div>
-                ))}
-              </div>
+
+                  <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2.5">
+                    <span className="text-xs font-mono text-[#8E95A8]">
+                      {item.stack.join(" · ")}
+                    </span>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                      {item.demoUrl && (
+                        <Link
+                          to={item.demoUrl}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-[#090A0F] font-semibold text-xs transition-[background-color,transform] duration-150 active:scale-[0.98]"
+                        >
+                          <Play className="w-3.5 h-3.5 fill-current" strokeWidth={1.5} />
+                          <span>Live Demo</span>
+                        </Link>
+                      )}
+                      <Link
+                        to={`/project/${item.slug}`}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#181B26] border border-white/10 hover:border-amber-400/45 text-xs font-medium text-[#F4F4F6] transition-[border-color,color,transform] duration-150 active:scale-[0.98]"
+                      >
+                        <span>Details</span>
+                        <ArrowRight
+                          className="w-3.5 h-3.5 text-[#B4B9C7] group-hover:text-[#F59E0B] transition-colors"
+                          strokeWidth={1.5}
+                        />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
-            {certificates.length > initialItems && (
-              <div className="mt-6 w-full flex justify-start">
-                <ToggleButton
-                  onClick={() => toggleShowMore('certificates')}
-                  isShowingMore={showAllCertificates}
+          </div>
+        )}
+
+        {/* Tab 2: Tech Stack */}
+        {activeTab === 2 && (
+          <div className="py-2 pb-12">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5 w-full">
+              {TECH_STACKS.map((stack) => (
+                <TechStackIcon
+                  key={stack.language}
+                  TechStackIcon={stack.icon}
+                  Language={stack.language}
                 />
-              </div>
-            )}
-          </TabPanel>
-
-          <TabPanel value={value} index={2} dir={theme.direction}>
-            <div className="container mx-auto flex justify-center items-center overflow-hidden pb-[5%]">
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 lg:gap-8 gap-5">
-                {techStacks.map((stack, index) => (
-                  <div
-                    key={index}
-                    data-aos={index % 3 === 0 ? "fade-up-right" : index % 3 === 1 ? "fade-up" : "fade-up-left"}
-                    data-aos-duration={index % 3 === 0 ? "1000" : index % 3 === 1 ? "1200" : "1000"}
-                  >
-                    <TechStackIcon TechStackIcon={stack.icon} Language={stack.language} />
-                  </div>
-                ))}
-              </div>
+              ))}
             </div>
-          </TabPanel>
-        </SwipeableViews>
-      </Box>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

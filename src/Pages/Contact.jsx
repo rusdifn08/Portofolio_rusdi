@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from "react";
-import { Share2, User, Mail, MessageSquare, Send } from "lucide-react";
-import { Link } from "react-router-dom";
+import { User, Mail, MessageSquare, Send, CheckCircle2 } from "lucide-react";
 import SocialLinks from "../components/SocialLinks";
 import Komentar from "../components/Commentar";
-import Swal from "sweetalert2";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import axios from "axios";
+import { profile } from "../data/profile";
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({
@@ -15,223 +13,148 @@ const ContactPage = () => {
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [sentNotice, setSentNotice] = useState(false);
 
   useEffect(() => {
-    AOS.init({
-      once: false,
-    });
+    AOS.init({ once: true });
   }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    Swal.fire({
-      title: 'Mengirim Pesan...',
-      html: 'Harap tunggu selagi kami mengirim pesan Anda',
-      allowOutsideClick: false,
-      didOpen: () => {
-        Swal.showLoading();
-      }
-    });
+    const text = [
+      `Halo ${profile.name} (${profile.studio}),`,
+      `Nama: ${formData.name}`,
+      `Email: ${formData.email}`,
+      `Pesan: ${formData.message}`,
+    ].join("\n");
 
-    try {
-      // Ganti dengan email Anda di FormSubmit
-      const formSubmitUrl = 'https://formsubmit.co/ekizulfarrachman@gmail.com';
-      
-      // Siapkan data form untuk FormSubmit
-      const submitData = new FormData();
-      submitData.append('name', formData.name);
-      submitData.append('email', formData.email);
-      submitData.append('message', formData.message);
-      submitData.append('_subject', 'Pesan Baru dari Website Portfolio');
-      submitData.append('_captcha', 'false'); // Nonaktifkan captcha
-      submitData.append('_template', 'table'); // Format email sebagai tabel
+    const waUrl = `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(text)}`;
+    window.open(waUrl, "_blank", "noopener,noreferrer");
 
-      await axios.post(formSubmitUrl, submitData, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
-      });
-
-     
-      Swal.fire({
-        title: 'Berhasil!',
-        text: 'Pesan Anda telah berhasil terkirim!',
-        icon: 'success',
-        confirmButtonColor: '#6366f1',
-        timer: 2000,
-        timerProgressBar: true
-      });
-
-      setFormData({
-        name: "",
-        email: "",
-        message: "",
-      });
-
-    } catch (error) {
-      if (error.request && error.request.status === 0) {
-        Swal.fire({
-          title: 'Berhasil!',
-          text: 'Pesan Anda telah berhasil terkirim!',
-          icon: 'success',
-          confirmButtonColor: '#6366f1',
-          timer: 2000,
-          timerProgressBar: true
-        });
-
-        setFormData({
-          name: "",
-          email: "",
-          message: "",
-        });
-      } else {
-        Swal.fire({
-          title: 'Gagal!',
-          text: 'Terjadi kesalahan. Silakan coba lagi nanti.',
-          icon: 'error',
-          confirmButtonColor: '#6366f1'
-        });
-      }
-    } finally {
-      setIsSubmitting(false);
-    }
+    setSentNotice(true);
+    setFormData({ name: "", email: "", message: "" });
+    setIsSubmitting(false);
   };
 
   return (
-    <div className="px-[5%] sm:px-[5%] lg:px-[10%] " >
-      <div className="text-center lg:mt-[5%] mt-10 mb-2 sm:px-0 px-[5%]">
+    <div
+      className="px-5 sm:px-8 lg:px-16 xl:px-24 py-16 lg:py-24 scroll-mt-20"
+      id="Contact"
+    >
+      <div className="text-center mb-10 lg:mb-12 px-4">
         <h2
-          data-aos="fade-down"
-          data-aos-duration="1000"
-          className="inline-block text-3xl md:text-5xl font-bold text-center mx-auto text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]"
+          data-aos="fade-up"
+          data-aos-duration="500"
+          className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.02em] text-[#F4F4F6]"
         >
-          <span
-            style={{
-              color: "#6366f1",
-              backgroundImage:
-                "linear-gradient(45deg, #6366f1 10%, #a855f7 93%)",
-              WebkitBackgroundClip: "text",
-              backgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
-            Hubungi Saya
-          </span>
+          Hubungi Saya
         </h2>
         <p
           data-aos="fade-up"
-          data-aos-duration="1100"
-          className="text-slate-400 max-w-2xl mx-auto text-sm md:text-base mt-2"
+          data-aos-duration="600"
+          className="text-[#B4B9C7] max-w-2xl mx-auto text-sm sm:text-base mt-3"
         >
-          Punya pertanyaan? Kirimi saya pesan, dan saya akan segera membalasnya.
+          Punya pertanyaan atau rencana proyek? Kirimkan pesan untuk berdiskusi
         </p>
       </div>
 
-      <div
-        className="h-auto py-10 flex items-center justify-center 2xl:pr-[3.1%] lg:pr-[3.8%]  md:px-0"
-        id="Contact"
-      >
-        <div className="container px-[1%] grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-[45%_55%] 2xl:grid-cols-[35%_65%] gap-12" >
-          <div
-        
-            className="bg-white/5 backdrop-blur-xl rounded-3xl shadow-2xl p-5 py-10 sm:p-10 transform transition-all duration-500 hover:shadow-[#6366f1]/10"
-          >
-            <div className="flex justify-between items-start mb-8">
-              <div>
-                <h2 className="text-4xl font-bold mb-3 text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]">
-                  Hubungi
-                </h2>
-                <p className="text-gray-400">
-                  Ada yang ingin didiskusikan? Kirim saya pesan dan mari kita bicara.
-                </p>
-              </div>
-              <Share2 className="w-10 h-10 text-[#6366f1] opacity-50" />
+      <div className="h-auto flex items-center justify-center">
+        <div className="container grid grid-cols-1 lg:grid-cols-[44%_56%] 2xl:grid-cols-[38%_62%] gap-6 lg:gap-8 items-start">
+          {/* Left Panel: Form + Direct Contacts */}
+          <div className="bg-[#11131B] rounded-2xl p-6 sm:p-8 border border-white/10">
+            <div className="mb-6 space-y-1.5">
+              <h3 className="font-display text-2xl font-medium text-[#F4F4F6]">
+                Kirim Pesan
+              </h3>
+              <p className="text-sm text-[#B4B9C7]">
+                Diskusi cepat melalui WhatsApp atau formulir di bawah
+              </p>
             </div>
 
-            <form 
-              onSubmit={handleSubmit}
-              className="space-y-6"
-            >
-              <div
-                data-aos="fade-up"
-                data-aos-delay="100"
-                className="relative group"
-              >
-                <User className="absolute left-4 top-4 w-5 h-5 text-gray-400 group-focus-within:text-[#6366f1] transition-colors" />
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="relative group">
+                <User
+                  className="absolute left-3.5 top-3.5 w-4 h-4 text-[#8E95A8] group-focus-within:text-[#F59E0B] transition-colors"
+                  strokeWidth={1.5}
+                />
                 <input
                   type="text"
                   name="name"
-                  placeholder="Nama Anda"
+                  placeholder="Nama"
                   value={formData.name}
                   onChange={handleChange}
                   disabled={isSubmitting}
-                  className="w-full p-4 pl-12 bg-white/10 rounded-xl border border-white/20 placeholder-gray-500 text-white focus:outline-none focus:ring-2 focus:ring-[#6366f1]/30 transition-all duration-300 hover:border-[#6366f1]/30 disabled:opacity-50"
+                  className="w-full h-11 pl-10 pr-4 bg-[#090A0F] rounded-lg border border-white/15 placeholder-[#8E95A8] text-sm text-[#F4F4F6] focus:outline-none focus:border-[#F59E0B] transition-colors disabled:opacity-50"
                   required
                 />
               </div>
-              <div
-                data-aos="fade-up"
-                data-aos-delay="200"
-                className="relative group"
-              >
-                <Mail className="absolute left-4 top-4 w-5 h-5 text-gray-400 group-focus-within:text-[#6366f1] transition-colors" />
+
+              <div className="relative group">
+                <Mail
+                  className="absolute left-3.5 top-3.5 w-4 h-4 text-[#8E95A8] group-focus-within:text-[#F59E0B] transition-colors"
+                  strokeWidth={1.5}
+                />
                 <input
                   type="email"
                   name="email"
-                  placeholder="Email Anda"
+                  placeholder="Email"
                   value={formData.email}
                   onChange={handleChange}
                   disabled={isSubmitting}
-                  className="w-full p-4 pl-12 bg-white/10 rounded-xl border border-white/20 placeholder-gray-500 text-white focus:outline-none focus:ring-2 focus:ring-[#6366f1]/30 transition-all duration-300 hover:border-[#6366f1]/30 disabled:opacity-50"
+                  className="w-full h-11 pl-10 pr-4 bg-[#090A0F] rounded-lg border border-white/15 placeholder-[#8E95A8] text-sm text-[#F4F4F6] focus:outline-none focus:border-[#F59E0B] transition-colors disabled:opacity-50"
                   required
                 />
               </div>
-              <div
-                data-aos="fade-up"
-                data-aos-delay="300"
-                className="relative group"
-              >
-                <MessageSquare className="absolute left-4 top-4 w-5 h-5 text-gray-400 group-focus-within:text-[#6366f1] transition-colors" />
+
+              <div className="relative group">
+                <MessageSquare
+                  className="absolute left-3.5 top-3.5 w-4 h-4 text-[#8E95A8] group-focus-within:text-[#F59E0B] transition-colors"
+                  strokeWidth={1.5}
+                />
                 <textarea
                   name="message"
-                  placeholder="Pesan Anda"
+                  placeholder="Ringkasan kebutuhan proyek"
                   value={formData.message}
                   onChange={handleChange}
                   disabled={isSubmitting}
-                  className="w-full resize-none p-4 pl-12 bg-white/10 rounded-xl border border-white/20 placeholder-gray-500 text-white focus:outline-none focus:ring-2 focus:ring-[#6366f1]/30 transition-all duration-300 hover:border-[#6366f1]/30 h-[9.9rem] disabled:opacity-50"
+                  className="w-full resize-none py-3 pl-10 pr-4 bg-[#090A0F] rounded-lg border border-white/15 placeholder-[#8E95A8] text-sm text-[#F4F4F6] focus:outline-none focus:border-[#F59E0B] transition-colors h-36 disabled:opacity-50"
                   required
                 />
               </div>
+
+              {sentNotice && (
+                <div className="flex items-center gap-2 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+                  <span>
+                    WhatsApp siap dibuka dengan pesan ke {profile.whatsappDisplay}
+                  </span>
+                </div>
+              )}
+
               <button
-                data-aos="fade-up"
-                data-aos-delay="400"
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white py-4 rounded-xl font-semibold transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-[#6366f1]/20 active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                className="w-full h-11 bg-[#F59E0B] hover:bg-[#D97706] text-[#090A0F] rounded-lg font-semibold text-sm transition-[background-color,transform] duration-150 active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50"
               >
-                <Send className="w-5 h-5" />
-                {isSubmitting ? 'Mengirim...' : 'Kirim Pesan'}
+                <Send className="w-4 h-4" strokeWidth={1.5} />
+                <span>{isSubmitting ? "Mengirim..." : "Kirim via WhatsApp"}</span>
               </button>
             </form>
 
-            <div className="mt-10 pt-6 border-t border-white/10 flex justify-center space-x-6">
+            <div className="mt-8 pt-6 border-t border-white/10">
               <SocialLinks />
             </div>
           </div>
 
-          <div className="  bg-white/5 backdrop-blur-xl rounded-3xl p-3 py-3 md:p-10 md:py-8 shadow-2xl transform transition-all duration-500 hover:shadow-[#6366f1]/10">
-            <Komentar />
-          </div>
+          {/* Right Panel: Guestbook */}
+          <Komentar />
         </div>
       </div>
     </div>
