@@ -42,8 +42,11 @@ const OrbitalPortrait = () => {
   const angleRef = useRef(0.35);
   const lastTimeRef = useRef(0);
   const pausedRef = useRef(false);
+  const slowOrbitRef = useRef(false);
 
   const [hoveredTech, setHoveredTech] = useState(null);
+  const [isPhotoHovered, setIsPhotoHovered] = useState(false);
+  const [photoTilt, setPhotoTilt] = useState({ x: 0, y: 0 });
   const [dims, setDims] = useState({ width: 440, height: 460 });
 
   useEffect(() => {
@@ -113,7 +116,10 @@ const OrbitalPortrait = () => {
       lastTimeRef.current = now;
 
       if (!pausedRef.current) {
-        angleRef.current += ORBIT_SPEED_RAD_PER_SEC * dt;
+        const speed = slowOrbitRef.current
+          ? ORBIT_SPEED_RAD_PER_SEC * 0.38
+          : ORBIT_SPEED_RAD_PER_SEC;
+        angleRef.current += speed * dt;
       }
       applyPositions(angleRef.current);
       rafId = requestAnimationFrame(tick);
@@ -131,6 +137,26 @@ const OrbitalPortrait = () => {
   const handleLeave = () => {
     pausedRef.current = false;
     setHoveredTech(null);
+  };
+
+  const handlePhotoEnter = () => {
+    setIsPhotoHovered(true);
+    slowOrbitRef.current = true;
+  };
+
+  const handlePhotoMove = (e) => {
+    if (prefersReduced || !stageRef.current) return;
+    const rect = stageRef.current.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    setPhotoTilt({ x: nx * 7, y: ny * 5 });
+  };
+
+  const handlePhotoLeave = () => {
+    setIsPhotoHovered(false);
+    slowOrbitRef.current = false;
+    setPhotoTilt({ x: 0, y: 0 });
   };
 
   // Exact upper/back & lower/front halves of tilted ellipse
@@ -152,7 +178,12 @@ const OrbitalPortrait = () => {
           {/* Layer 0: Architectural outlined display name watermark */}
           <svg
             viewBox="0 0 460 470"
-            className="pointer-events-none absolute inset-0 w-full h-full z-0"
+            className="pointer-events-none absolute inset-0 w-full h-full z-0 transition-transform duration-500 ease-out"
+            style={{
+              transform: prefersReduced
+                ? "none"
+                : `translate3d(${(-photoTilt.x * 1.4).toFixed(1)}px, ${(-photoTilt.y * 1.1).toFixed(1)}px, 0)`,
+            }}
             aria-hidden="true"
             preserveAspectRatio="xMidYMid meet"
           >
@@ -162,12 +193,21 @@ const OrbitalPortrait = () => {
               textAnchor="middle"
               fill="none"
               stroke={isLight ? "#0F172A" : "#F4F4F6"}
-              strokeOpacity={isLight ? "0.12" : "0.10"}
+              strokeOpacity={
+                isLight
+                  ? isPhotoHovered
+                    ? "0.24"
+                    : "0.12"
+                  : isPhotoHovered
+                  ? "0.22"
+                  : "0.10"
+              }
               strokeWidth="1.2"
               fontSize="74"
               fontFamily="'Bricolage Grotesque', sans-serif"
               fontWeight="700"
               letterSpacing="4"
+              style={{ transition: "stroke-opacity 350ms ease" }}
             >
               RUSDI
             </text>
@@ -177,12 +217,21 @@ const OrbitalPortrait = () => {
               textAnchor="middle"
               fill="none"
               stroke={isLight ? "#B45309" : "#F59E0B"}
-              strokeOpacity={isLight ? "0.18" : "0.14"}
+              strokeOpacity={
+                isLight
+                  ? isPhotoHovered
+                    ? "0.36"
+                    : "0.18"
+                  : isPhotoHovered
+                  ? "0.32"
+                  : "0.14"
+              }
               strokeWidth="1.1"
               fontSize="42"
               fontFamily="'Bricolage Grotesque', sans-serif"
               fontWeight="700"
               letterSpacing="3"
+              style={{ transition: "stroke-opacity 350ms ease" }}
             >
               NURYUDA
             </text>
@@ -201,26 +250,38 @@ const OrbitalPortrait = () => {
                 d={backArcPath}
                 fill="none"
                 stroke="#F59E0B"
-                strokeOpacity="0.34"
+                strokeOpacity={isPhotoHovered ? "0.56" : "0.34"}
                 strokeWidth="1.6"
                 strokeDasharray="6 5"
+                style={{ transition: "stroke-opacity 350ms ease" }}
               />
             </g>
           </svg>
 
-          {/* Layer 2: Transparent cutout portrait (middle plane) */}
+          {/* Layer 2: Transparent cutout portrait (middle plane, shadow-free with editorial hover) */}
           <img
             src={profile.photo}
             alt="Rusdi Fadli Nuryuda — Fullstack Multiplatform, AI Computer Vision & IoT Engineer"
             itemProp="image"
             loading="eager"
-            className="relative z-20 h-[310px] sm:h-[385px] lg:h-[425px] w-auto object-contain pointer-events-none select-none"
+            onMouseEnter={handlePhotoEnter}
+            onMouseMove={handlePhotoMove}
+            onMouseLeave={handlePhotoLeave}
+            className="relative z-20 h-[310px] sm:h-[385px] lg:h-[425px] w-auto object-contain cursor-pointer select-none origin-bottom transition-[transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
             style={{
               maskImage:
-                "linear-gradient(to bottom, #000000 76%, transparent 100%)",
+                "linear-gradient(to bottom, #000000 78%, transparent 100%)",
               WebkitMaskImage:
-                "linear-gradient(to bottom, #000000 76%, transparent 100%)",
-              filter: "drop-shadow(0 18px 28px rgba(0, 0, 0, 0.68))",
+                "linear-gradient(to bottom, #000000 78%, transparent 100%)",
+              transform:
+                isPhotoHovered && !prefersReduced
+                  ? `translate3d(${photoTilt.x.toFixed(1)}px, ${(
+                      photoTilt.y - 6
+                    ).toFixed(1)}px, 0) scale(1.035)`
+                  : "translate3d(0, 0, 0) scale(1)",
+              filter: isPhotoHovered
+                ? "brightness(1.04) contrast(1.03)"
+                : "none",
             }}
           />
 
@@ -250,8 +311,11 @@ const OrbitalPortrait = () => {
                 d={frontArcPath}
                 fill="none"
                 stroke="url(#orbitalFrontStroke)"
-                strokeWidth="2.2"
+                strokeWidth={isPhotoHovered ? "2.7" : "2.2"}
                 strokeLinecap="round"
+                style={{
+                  transition: "stroke-opacity 350ms ease, stroke-width 350ms ease",
+                }}
               />
             </g>
           </svg>
@@ -286,17 +350,25 @@ const OrbitalPortrait = () => {
         </div>
 
         {/* Interactive Caption Line */}
-        <div className="mt-3 min-h-[24px] flex items-center justify-center gap-2 text-xs font-mono text-[#B4B9C7] text-center px-2">
-          <span className="w-2 h-2 rounded-full bg-[#10B981] shrink-0" />
+        <div className="mt-3 min-h-[24px] text-xs font-mono text-[#B4B9C7] text-center px-2 leading-relaxed">
+          <span className="inline-block w-2 h-2 rounded-full bg-[#10B981] mr-2 align-middle" />
           {hoveredTech ? (
-            <span>
+            <span className="align-middle">
               <strong className="text-[#F4F4F6] font-semibold">
                 {hoveredTech.name}
               </strong>{" "}
               <span className="text-[#F59E0B]">·</span> {hoveredTech.category}
             </span>
+          ) : isPhotoHovered ? (
+            <span className="align-middle">
+              <strong className="text-[#F4F4F6] font-semibold">
+                Rusdi Fadli Nuryuda
+              </strong>{" "}
+              <span className="text-[#F59E0B]">·</span> Fullstack Multiplatform ·
+              AI CV · IoT
+            </span>
           ) : (
-            <span>
+            <span className="align-middle">
               {profile.studio} · {profile.location} · 10 Core Technologies
             </span>
           )}
