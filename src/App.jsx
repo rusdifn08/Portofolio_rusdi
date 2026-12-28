@@ -86,88 +86,88 @@ function App() {
           <AnimatedBackground />
         </div>
         <BrowserRouter>
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <LandingPage
-                showWelcome={showWelcome}
-                setShowWelcome={setShowWelcome}
-              />
-            }
-          />
-          <Route path="/project/:slug" element={<ProjectPageLayout />} />
-          <Route
-            path="/demo/gistex-rfid"
-            element={
-              <Suspense
-                fallback={
-                  <div className="min-h-screen bg-[#090A0F] text-[#F4F4F6] flex items-center justify-center text-sm">
-                    Memuat Gistex Monitoring System Demo...
-                  </div>
-                }
-              >
-                <GistexRfidDemoHost />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/demo/coffe-labs"
-            element={
-              <Suspense
-                fallback={
-                  <div className="min-h-screen bg-[#090A0F] text-[#F4F4F6] flex items-center justify-center text-sm">
-                    Memuat Caffee Labs Mobile Simulator...
-                  </div>
-                }
-              >
-                <CaffeLabsMobileDemo />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/demo/growth-mobile"
-            element={
-              <Suspense
-                fallback={
-                  <div className="min-h-screen bg-[#090A0F] text-[#F4F4F6] flex items-center justify-center text-sm">
-                    Memuat GROWTH Mobile Simulator...
-                  </div>
-                }
-              >
-                <GrowthMobileDemo />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/login"
-            element={
-              <Suspense fallback={null}>
-                <Login />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/dashboard/*"
-            element={
-              <ProtectedRoute>
-                <Suspense fallback={null}>
-                  <Dashboard />
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <LandingPage
+                  showWelcome={showWelcome}
+                  setShowWelcome={setShowWelcome}
+                />
+              }
+            />
+            <Route path="/project/:slug" element={<ProjectPageLayout />} />
+            <Route
+              path="/demo/gistex-rfid"
+              element={
+                <Suspense
+                  fallback={
+                    <div className="min-h-screen bg-[#090A0F] text-[#F4F4F6] flex items-center justify-center text-sm">
+                      Memuat Gistex Monitoring System Demo...
+                    </div>
+                  }
+                >
+                  <GistexRfidDemoHost />
                 </Suspense>
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="*"
-            element={
-              <Suspense fallback={null}>
-                <NotFoundPage />
-              </Suspense>
-            }
-          />
-        </Routes>
-      </BrowserRouter>
-    </HelmetProvider>
+              }
+            />
+            <Route
+              path="/demo/coffe-labs"
+              element={
+                <Suspense
+                  fallback={
+                    <div className="min-h-screen bg-[#090A0F] text-[#F4F4F6] flex items-center justify-center text-sm">
+                      Memuat Caffee Labs Mobile Simulator...
+                    </div>
+                  }
+                >
+                  <CaffeLabsMobileDemo />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/demo/growth-mobile"
+              element={
+                <Suspense
+                  fallback={
+                    <div className="min-h-screen bg-[#090A0F] text-[#F4F4F6] flex items-center justify-center text-sm">
+                      Memuat GROWTH Mobile Simulator...
+                    </div>
+                  }
+                >
+                  <GrowthMobileDemo />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/login"
+              element={
+                <Suspense fallback={null}>
+                  <Login />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/dashboard/*"
+              element={
+                <ProtectedRoute>
+                  <Suspense fallback={null}>
+                    <Dashboard />
+                  </Suspense>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="*"
+              element={
+                <Suspense fallback={null}>
+                  <NotFoundPage />
+                </Suspense>
+              }
+            />
+          </Routes>
+        </BrowserRouter>
+      </HelmetProvider>
     </ThemeProvider>
   );
 }

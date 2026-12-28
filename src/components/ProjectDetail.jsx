@@ -207,12 +207,24 @@ const ProjectDetails = () => {
                   </Link>
                 )}
 
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto justify-center inline-flex items-center space-x-2 px-6 py-3 bg-[#F59E0B] hover:bg-[#D97706] text-[#090A0F] font-semibold rounded-xl transition-colors text-sm md:text-base"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    <span>Kunjungi Website</span>
+                  </a>
+                )}
+
                 <a
                   href={consultUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`w-full sm:w-auto justify-center inline-flex items-center space-x-2 px-6 py-3 rounded-xl transition-colors text-sm md:text-base ${
-                    project.demoUrl
+                    project.demoUrl || project.liveUrl
                       ? "bg-[#11131B] hover:border-amber-400/50 text-[#F4F4F6] border border-white/15"
                       : "bg-[#F59E0B] hover:bg-[#D97706] text-[#090A0F] font-semibold"
                   }`}
@@ -222,7 +234,7 @@ const ProjectDetails = () => {
                 </a>
 
                 <a
-                  href={profile.github}
+                  href={project.githubUrl || profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto justify-center inline-flex items-center space-x-2 px-6 py-3 bg-[#11131B] hover:border-amber-400/50 text-[#F4F4F6] rounded-xl transition-colors border border-white/15 text-sm md:text-base"

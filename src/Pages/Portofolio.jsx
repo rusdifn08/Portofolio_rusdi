@@ -93,6 +93,7 @@ const CLIENT_SYSTEMS = [
     id: "matrispan",
     client: "PT Matrispan Exim Phoenix Corp",
     logo: "/clients/matrispan-logo.png",
+    logoClass: "max-h-[100px]",
     role: "Global B2B Export · Trading House",
     systemTitle: "B2B Export Portal & RFQ Generator",
     slug: "matrispan-mepc-export-portal",
@@ -105,6 +106,7 @@ const CLIENT_SYSTEMS = [
     id: "supernova",
     client: "Supernova Labs Studio",
     logo: "/clients/supernova-logo.png",
+    logoClass: "max-h-24",
     role: "Product Studio · Multiplatform Systems",
     systemTitle: "Supernova Ecosystem & B2B Portal",
     slug: "supernova-labs-landing",
@@ -314,13 +316,15 @@ export default function Portofolio() {
                   className="group rounded-2xl bg-[#11131B] border border-white/10 p-6 hover:border-amber-400/45 transition-colors duration-150 flex flex-col justify-between gap-5"
                 >
                   <div className="space-y-4">
-                    {/* Unified Dark Logo Stage — crisp contrast in both Dark & Light Mode */}
-                    <div className="preserve-dark bg-[#0F131C] rounded-xl h-32 px-6 flex items-center justify-center border border-white/10">
+                    {/* Unified White Logo Stage for all 3 official client logos */}
+                    <div className="bg-white border border-slate-200 rounded-xl h-32 px-6 flex items-center justify-center">
                       <img
                         src={item.logo}
                         alt={`Logo ${item.client}`}
                         loading="lazy"
-                        className="max-h-20 max-w-[210px] w-auto object-contain select-none"
+                        className={`${
+                          item.logoClass || "max-h-20"
+                        } max-w-[220px] w-auto object-contain select-none`}
                       />
                     </div>
 

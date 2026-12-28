@@ -4,6 +4,8 @@ export const profile = {
   photo: '/rusdi-photo.webp',
   studio: 'Supernova Labs Studio',
   studioUrl: 'https://supernovalabs.studio',
+  websiteUrl: 'https://portorusdi.vercel.app/',
+  websiteDisplay: 'portorusdi.vercel.app',
   role: 'Fullstack Multiplatform, AI Computer Vision & IoT Engineer',
   specialties: [
     'Fullstack Multiplatform Developer',
@@ -58,7 +60,7 @@ export const profile = {
         { name: 'SQLite WAL + FTS5', note: 'Offline-first & DVR Telemetry' },
         { name: 'PixiJS v8', note: 'Dual-layer Interactive Canvas' },
       ],
-      projects: ['NovaDesk', 'NexusStat (Developer Tools)'],
+      projects: ['NovaDesk', 'Developer Labs'],
     },
     {
       domain: 'Frontend, Web & 3D WebGL',
@@ -86,10 +88,10 @@ export const profile = {
       domain: 'Backend, Realtime & Industrial IoT',
       summary: 'Streaming telemetri industri, server game otoritatif, dan API edge global.',
       technologies: [
-        { name: 'MQTT & WebSocket', note: 'Socket.IO & Tokio Broadcast' },
-        { name: 'Node.js Express & Hono', note: 'Cloudflare Workers & Proxy' },
+        { name: 'Python Django & Go Gin', note: 'REST API & Microservices' },
+        { name: 'Rust Axum & Node.js', note: 'Tokio Broadcast & Hono Edge' },
+        { name: 'MQTT & WebSocket', note: 'Industrial Telemetry & Socket.IO' },
         { name: 'PostgreSQL & MySQL2', note: 'SQLx, Drizzle ORM, Neon, PGlite' },
-        { name: 'Godot Engine 4', note: 'Vulkan Multiplayer 20 Hz' },
       ],
       projects: ['Gistex Monitoring System', 'Nusantara Play', 'GROWTH Backend', 'VOWROLL API'],
     },

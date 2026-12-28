@@ -28,6 +28,14 @@ const ORBIT_STACK = [
   },
 ];
 
+const MARQUEE_PRIMARY = ["RUSDI FADLI NURYUDA", "RUSDI FADLI NURYUDA"];
+const MARQUEE_SECONDARY = [
+  "RUSDI FADLI NURYUDA",
+  "FULLSTACK MULTIPLATFORM",
+  "AI COMPUTER VISION",
+  "INDUSTRIAL IOT",
+];
+
 const TILT_DEG = -18;
 const TILT_RAD = (TILT_DEG * Math.PI) / 180;
 const COS_T = Math.cos(TILT_RAD);
@@ -39,6 +47,11 @@ const OrbitalPortrait = () => {
   const { isLight } = useTheme();
   const stageRef = useRef(null);
   const badgeRefs = useRef([]);
+  const primaryTrackRef = useRef(null);
+  const secondaryTrackRef = useRef(null);
+  const primaryOffsetRef = useRef(0);
+  const secondaryOffsetRef = useRef(0);
+  const speedMultRef = useRef(1);
   const angleRef = useRef(0.35);
   const lastTimeRef = useRef(0);
   const pausedRef = useRef(false);
@@ -115,13 +128,40 @@ const OrbitalPortrait = () => {
       const dt = Math.min((now - lastTimeRef.current) / 1000, 0.06);
       lastTimeRef.current = now;
 
+      if (document.hidden) {
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+
+      const targetMult = pausedRef.current ? 0.25 : slowOrbitRef.current ? 0.38 : 1;
+      speedMultRef.current += (targetMult - speedMultRef.current) * Math.min(1, dt * 4.5);
+
       if (!pausedRef.current) {
-        const speed = slowOrbitRef.current
-          ? ORBIT_SPEED_RAD_PER_SEC * 0.38
-          : ORBIT_SPEED_RAD_PER_SEC;
-        angleRef.current += speed * dt;
+        angleRef.current += ORBIT_SPEED_RAD_PER_SEC * speedMultRef.current * dt;
       }
       applyPositions(angleRef.current);
+
+      const pNode = primaryTrackRef.current;
+      if (pNode) {
+        const half = pNode.scrollWidth / 2;
+        if (half > 0) {
+          primaryOffsetRef.current -= 46 * speedMultRef.current * dt;
+          if (primaryOffsetRef.current <= -half) primaryOffsetRef.current += half;
+          pNode.style.transform = `translate3d(${primaryOffsetRef.current.toFixed(2)}px, 0, 0)`;
+        }
+      }
+
+      const sNode = secondaryTrackRef.current;
+      if (sNode) {
+        const half = sNode.scrollWidth / 2;
+        if (half > 0) {
+          if (secondaryOffsetRef.current === 0) secondaryOffsetRef.current = -half;
+          secondaryOffsetRef.current += 34 * speedMultRef.current * dt;
+          if (secondaryOffsetRef.current >= 0) secondaryOffsetRef.current -= half;
+          sNode.style.transform = `translate3d(${secondaryOffsetRef.current.toFixed(2)}px, 0, 0)`;
+        }
+      }
+
       rafId = requestAnimationFrame(tick);
     };
 
@@ -175,67 +215,103 @@ const OrbitalPortrait = () => {
           ref={stageRef}
           className="relative w-full h-[350px] sm:h-[420px] lg:h-[460px] flex items-end justify-center overflow-hidden sm:overflow-visible"
         >
-          {/* Layer 0: Architectural outlined display name watermark */}
-          <svg
-            viewBox="0 0 460 470"
-            className="pointer-events-none absolute inset-0 w-full h-full z-0 transition-transform duration-500 ease-out"
+          {/* Layer 0: Dual-track edge-feathered editorial running text behind portrait */}
+          <div
+            className="pointer-events-none absolute inset-x-0 top-[14%] bottom-[16%] z-0 overflow-hidden flex flex-col justify-center gap-2 sm:gap-3.5 transition-transform duration-500 ease-out"
             style={{
+              maskImage:
+                "linear-gradient(to right, transparent 0%, #000000 14%, #000000 86%, transparent 100%)",
+              WebkitMaskImage:
+                "linear-gradient(to right, transparent 0%, #000000 14%, #000000 86%, transparent 100%)",
               transform: prefersReduced
                 ? "none"
                 : `translate3d(${(-photoTilt.x * 1.4).toFixed(1)}px, ${(-photoTilt.y * 1.1).toFixed(1)}px, 0)`,
             }}
             aria-hidden="true"
-            preserveAspectRatio="xMidYMid meet"
           >
-            <text
-              x="230"
-              y="228"
-              textAnchor="middle"
-              fill="none"
-              stroke={isLight ? "#0F172A" : "#F4F4F6"}
-              strokeOpacity={
-                isLight
-                  ? isPhotoHovered
-                    ? "0.24"
-                    : "0.12"
-                  : isPhotoHovered
-                  ? "0.22"
-                  : "0.10"
-              }
-              strokeWidth="1.2"
-              fontSize="74"
-              fontFamily="'Bricolage Grotesque', sans-serif"
-              fontWeight="700"
-              letterSpacing="4"
-              style={{ transition: "stroke-opacity 350ms ease" }}
+            {/* Track 1: Primary display name running left */}
+            <div
+              ref={primaryTrackRef}
+              className="flex w-max items-center will-change-transform"
             >
-              RUSDI
-            </text>
-            <text
-              x="230"
-              y="286"
-              textAnchor="middle"
-              fill="none"
-              stroke={isLight ? "#B45309" : "#F59E0B"}
-              strokeOpacity={
-                isLight
-                  ? isPhotoHovered
-                    ? "0.36"
-                    : "0.18"
-                  : isPhotoHovered
-                  ? "0.32"
-                  : "0.14"
-              }
-              strokeWidth="1.1"
-              fontSize="42"
-              fontFamily="'Bricolage Grotesque', sans-serif"
-              fontWeight="700"
-              letterSpacing="3"
-              style={{ transition: "stroke-opacity 350ms ease" }}
+              {[0, 1].map((dup) => (
+                <div key={`p-${dup}`} className="flex items-center shrink-0">
+                  {MARQUEE_PRIMARY.map((text, i) => (
+                    <span
+                      key={`p-${dup}-${i}`}
+                      className="inline-flex items-center whitespace-nowrap"
+                    >
+                      <span
+                        className="font-display font-bold uppercase tracking-[0.06em] whitespace-nowrap text-[40px] sm:text-[52px] lg:text-[58px] leading-none"
+                        style={{
+                          color: "transparent",
+                          WebkitTextStroke: `1.25px ${
+                            isLight
+                              ? isPhotoHovered
+                                ? "rgba(15, 23, 42, 0.34)"
+                                : "rgba(15, 23, 42, 0.16)"
+                              : isPhotoHovered
+                              ? "rgba(244, 244, 246, 0.42)"
+                              : "rgba(244, 244, 246, 0.18)"
+                          }`,
+                          transition:
+                            "-webkit-text-stroke-color 350ms ease, opacity 350ms ease",
+                        }}
+                      >
+                        {text}
+                      </span>
+                      <span
+                        className={`mx-5 sm:mx-7 inline-block w-1.5 h-1.5 rotate-45 bg-[#F59E0B] transition-opacity duration-300 ${
+                          isPhotoHovered ? "opacity-75" : "opacity-35"
+                        }`}
+                      />
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+
+            {/* Track 2: Counter-flowing editorial secondary track running right */}
+            <div
+              ref={secondaryTrackRef}
+              className="flex w-max items-center will-change-transform"
             >
-              NURYUDA
-            </text>
-          </svg>
+              {[0, 1].map((dup) => (
+                <div key={`s-${dup}`} className="flex items-center shrink-0">
+                  {MARQUEE_SECONDARY.map((text, i) => (
+                    <span
+                      key={`s-${dup}-${i}`}
+                      className="inline-flex items-center whitespace-nowrap"
+                    >
+                      <span
+                        className="font-display font-bold uppercase tracking-[0.12em] whitespace-nowrap text-[20px] sm:text-[26px] lg:text-[28px] leading-none"
+                        style={{
+                          color: "transparent",
+                          WebkitTextStroke: `1px ${
+                            isLight
+                              ? isPhotoHovered
+                                ? "rgba(180, 83, 9, 0.44)"
+                                : "rgba(180, 83, 9, 0.22)"
+                              : isPhotoHovered
+                              ? "rgba(245, 158, 11, 0.50)"
+                              : "rgba(245, 158, 11, 0.22)"
+                          }`,
+                          transition: "-webkit-text-stroke-color 350ms ease",
+                        }}
+                      >
+                        {text}
+                      </span>
+                      <span
+                        className={`mx-4 sm:mx-6 inline-block w-5 h-[1px] bg-[#10B981] align-middle transition-opacity duration-300 ${
+                          isPhotoHovered ? "opacity-70" : "opacity-30"
+                        }`}
+                      />
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
 
           {/* Layer 1: Back elliptical orbital track (behind torso) */}
           <svg

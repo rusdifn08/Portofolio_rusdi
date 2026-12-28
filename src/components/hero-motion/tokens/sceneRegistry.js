@@ -16,7 +16,7 @@ export const HERO_SCENES = [
   },
   {
     id: "devtools",
-    title: "Developer Labs Tool",
+    title: "Developer Labs",
     tag: "RUST + TAURI V2",
     metric: "Kernel Monitor · Health 100 · 0.8ms IPC",
     accent: "#10B981",

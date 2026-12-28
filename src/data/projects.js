@@ -115,7 +115,7 @@ export const projects = [
     image: '/projects/novadesk/02-living-wallpaper.webp',
     images: [
       { src: '/projects/novadesk/02-living-wallpaper.webp', label: 'Living Wallpaper & Photo Wall' },
-      { src: '/projects/novadesk/01-dashboard-overview.webp', label: 'Dashboard Pomodoro & Quests' },
+      { src: '/projects/novadesk/01-dashboard-overview.webp', label: 'Dark Theme & Live Telemetry' },
       { src: '/projects/novadesk/03-themes-gallery.webp', label: 'Koleksi 96 Tema Interaktif' },
       { src: '/projects/novadesk/04-tasks-kanban.webp', label: 'Tasks & Kanban Board' },
       { src: '/projects/novadesk/05-frieren-meadow.webp', label: 'Scenic Meadow Wallpaper' },
@@ -153,6 +153,7 @@ export const projects = [
     client: 'Internal R&D',
     year: '2026',
     featured: false,
+    githubUrl: 'https://github.com/rusdifn08/Agent-Labs',
     folderRef: '3D Office Agent AI',
     image: '/projects/3d-office-agent-ai/01-overview.webp',
     images: [
@@ -186,7 +187,7 @@ export const projects = [
   {
     id: 'nexusstat',
     slug: 'nexusstat-developer-tools',
-    title: 'Developer Labs Tool',
+    title: 'Developer Labs',
     subtitle: 'Orkestrator Workspace, Kernel Monitor & Performance DVR Lokal-Only',
     platform: 'Desktop',
     category: 'Desktop & DevTools',
@@ -206,7 +207,7 @@ export const projects = [
     summary:
       'Aplikasi observability developer berbasis Tauri v2 + Rust + Svelte 5 dengan Startup DAG YAML, terminal terpadu berfilter RegEx, visualisasi GPU 3D, dan DVR performa 4 jam.',
     description:
-      'NexusStat dirancang untuk developer yang menjalankan banyak layanan lokal sekaligus (backend Rust, database, worker, frontend dev server) dan membutuhkan satu kokpit kontrol berprinsip zero-interference. Data metrik proses dan kernel direkam setiap 500ms ke ring buffer SQLite WAL selama 4 jam penuh untuk debugging mundur waktu.',
+      'Developer Labs dirancang untuk developer yang menjalankan banyak layanan lokal sekaligus (backend Rust, database, worker, frontend dev server) dan membutuhkan satu kokpit kontrol berprinsip zero-interference. Data metrik proses dan kernel direkam setiap 500ms ke ring buffer SQLite WAL selama 4 jam penuh untuk debugging mundur waktu.',
     architecture:
       'Workspace Rust (`backend` + `desktop` Tauri v2) dengan `sysinfo` dan `rusqlite`, dipadukan dengan frontend Svelte 5, D3.js, Three.js, Rapier3D, dan xterm.js melalui kontrak IPC bertipe ketat.',
     highlights: [
@@ -239,6 +240,8 @@ export const projects = [
     year: '2026',
     featured: false,
     demoUrl: '/demo/coffe-labs',
+    liveUrl: 'https://brewingcoffee.vercel.app/',
+    githubUrl: 'https://github.com/rusdifn08/coffe-labs-mobile',
     folderRef: 'Coffe Labs',
     image: '/projects/coffe-labs/01-mobile-home.webp',
     images: [
@@ -274,7 +277,7 @@ export const projects = [
   {
     id: 'supernova-pos',
     slug: 'supernova-pos-erp',
-    title: 'Supernova POS — OmniPOS & ERP',
+    title: 'NovaPOS Labs (Supernova POS)',
     subtitle: 'Sistem Kasir POS & ERP Enterprise 100% Offline-First Multi-Industri',
     platform: 'Mobile',
     category: 'Client & Enterprise',
@@ -282,6 +285,7 @@ export const projects = [
     client: 'Supernova Labs Studio',
     year: '2026',
     featured: false,
+    githubUrl: 'https://github.com/rusdifn08/NovaPOS-Labs',
     folderRef: 'Supernova POS',
     image: '/projects/supernova-pos/01-dashboard.webp',
     images: [
@@ -361,7 +365,7 @@ export const projects = [
   {
     id: 'vowroll',
     slug: 'vowroll-disposable-camera',
-    title: 'VOWROLL — Wedding Camera',
+    title: 'Discam Labs (VOWROLL)',
     subtitle: 'Platform Kamera Sekali Pakai Digital Berbasis WebGL2 & Cloudflare Edge',
     platform: 'Web',
     category: 'Web & Edge',
@@ -369,10 +373,12 @@ export const projects = [
     client: 'Supernova Labs Studio',
     year: '2026',
     featured: false,
+    githubUrl: 'https://github.com/rusdifn08/Discam-Labs',
     folderRef: 'Wedding Disposible Camera',
     image: '/projects/vowroll/01-landing.webp',
     images: [
       { src: '/projects/vowroll/01-landing.webp', label: 'Landing & Camera Preview' },
+      { src: '/projects/vowroll/06-mobile-camera-showcase.webp', label: 'Mobile Camera & Delayed Vault' },
       { src: '/projects/vowroll/02-guest-camera.webp', label: 'Roll 35mm Tamu Undangan' },
       { src: '/projects/vowroll/05-film-emulsions.webp', label: 'WebGL2 Film & Delayed Vault' },
       { src: '/projects/vowroll/04-host-login.webp', label: 'Host Studio Portal' },
@@ -404,7 +410,7 @@ export const projects = [
   {
     id: 'wedding-3d-kimetsu',
     slug: 'wedding-3d-kimetsu-no-yaiba',
-    title: 'Mugen-Cho Minamo — Wedding 3D',
+    title: 'Kimetsu No Yaiba — Wedding 3D',
     subtitle: 'Undangan Pernikahan WebGL 3D Interaktif dengan Shader GLSL & Audio Spasial',
     platform: 'Web',
     category: '3D, WebGL & Games',
@@ -412,6 +418,7 @@ export const projects = [
     client: 'Custom Commission',
     year: '2026',
     featured: false,
+    liveUrl: 'https://terusdisisirisa.vercel.app/',
     folderRef: 'Wedding 3D Kimetsu No Yaiba',
     image: '/projects/wedding-3d-kimetsu/02-meadow-3d.webp',
     images: [
@@ -496,6 +503,7 @@ export const projects = [
     client: 'Internal Studio IP',
     year: '2026',
     featured: false,
+    githubUrl: 'https://github.com/rusdifn08/Nusantara',
     folderRef: 'Game Indonesia',
     image: '/projects/nusantara-play/01-alun-alun-openworld.webp',
     images: [
